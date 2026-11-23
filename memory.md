@@ -33,3 +33,6 @@ The earlier "Data and image decisions" entry was wrong for Pink Land. Claude had
 
 ## 2026-11-23 — Cell input feature added to v1
 This is a scope change to the signed-off plan, approved by Katy. The user enters their current Tama Cell contents, shell and generation (1st / 2nd / 3rd+ Tama on the device), and the app shows what's still reachable. The stage is inferred as Baby when there are fewer than 4 field icons; otherwise the app asks "evolved into a Young yet?". The engine must work with counts, not bands. The generation question replaces asking for the planet level, because levels are goal-based: Lv.4 comes from starting the 2nd generation and Lv.6 from raising the 2nd adult. Claude had wrongly assumed one level per adult until Katy corrected it with the wiki.
+
+## 2026-11-23 — Kid stage can switch fields
+The wiki says a Kid can switch field at any time and turns into that field's Kid. More than an hour in a field resets the cell to 4 of its icons and clears the food icons. This contradicts the original "the field locks the Kid" flow. Katy chose to show other unlocked fields' Youngs at the Kid stage, tagged "needs a field switch (resets food)". Other wiki facts for the engine: a max of 4 food icons in the cell (the oldest drops off), care-mistake spirals max at 6, and a Baby's cell can hold a mix of field icon types.

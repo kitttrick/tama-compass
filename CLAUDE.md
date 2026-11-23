@@ -43,7 +43,7 @@ Project set up 2026-11-23. Scaffolded the same day with create-vite (react-ts te
 2. **Stage slider:** Baby → Kid → Young → Adult.
 3. **Stage-dependent follow-ups:**
    - **Baby:** nothing more. Show every Kid, Young and Adult on that shell. Paths through a not-yet-unlocked field are shown but tagged locked (e.g. "🔒 needs planet Lv.6"). Don't ask for the planet level.
-   - **Kid:** ask "which field is it being raised in?". That fixes the Kid, so show that field's 4 Youngs and their Adults.
+   - **Kid:** ask "which field is it being raised in?". Show that field's 4 Youngs and their Adults. **Also show every other unlocked field's Youngs, tagged "needs a field switch (resets food)"** (decided 2026-11-23). Per the wiki, a Kid can switch field at any point and becomes that field's Kid. More than an hour in a field resets the cell to 4 of that field's icons and clears the food icons. Fields not unlocked yet get the 🔒 tag, as at Baby.
    - **Young:** ask the field AND "what has it mostly eaten?" (the field's food types plus a "mostly default pellets / mixed" option, which gives Float, Sprout or Rocky). That gives exactly one Young, so show its 4 Adults plus the secret character if eligible. Ask about food rather than the Young's name on purpose: the original 3 shells display the Flap/Chirp Young names swapped.
    - **Adult:** a reverse lookup. The user picks which adult they have, and the app shows the route backwards (field → food → care band) plus that Tama's Tama Cell. This is where the Tama Cell preview feature lives.
 
