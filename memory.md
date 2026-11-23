@@ -36,3 +36,9 @@ This is a scope change to the signed-off plan, approved by Katy. The user enters
 
 ## 2026-11-23 — Kid stage can switch fields
 The wiki says a Kid can switch field at any time and turns into that field's Kid. More than an hour in a field resets the cell to 4 of its icons and clears the food icons. This contradicts the original "the field locks the Kid" flow. Katy chose to show other unlocked fields' Youngs at the Kid stage, tagged "needs a field switch (resets food)". Other wiki facts for the engine: a max of 4 food icons in the cell (the oldest drops off), care-mistake spirals max at 6, and a Baby's cell can hold a mix of field icon types.
+
+## 2026-11-23 — Correction: Chodracotchi eligibility
+The TamaVault PDF said Chodracotchi was Lick Young only, and that was originally recorded. The wiki says Roar, Toddle or Lick (not Sprout), and Katy's infographic agrees. Katy chose the wiki. All three secrets now follow the same rule: any Young except the default-diet one.
+
+## 2026-11-23 — v1 evolution data complete
+All three v1 fields (water.ts, land.ts, sky.ts) and shells.ts were written from the wiki character list: 48 adults + 3 secrets = 51, matching the wiki's stated total. Two names differ from the PDF, and the wiki spellings are used: "Tustustchi" (PDF: Tusushtchi) and the Corn foods (wiki: Cherries/Cherry Pie; PDF: Cherry/Piece of Corn).
