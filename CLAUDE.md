@@ -1,0 +1,110 @@
+# Tama Evolution
+
+A web app for Tamagotchi Paradise owners. Pick a shell, the current life stage and a target Tama, and it tells you whether the target is still reachable and exactly how to get there. It can also show what a given Tama's Tama Cell looks like.
+
+Stacks on top of the personal CLAUDE.md at `projects/personal/`.
+
+---
+
+# What it is
+
+A fan-made companion tool for the physical Tamagotchi Paradise toy. It's a reference app, not a game, and it must not recreate the device or its gameplay.
+
+**v1 features (Water, Land and Sky shells only):**
+- **Path finder.** Inputs: shell, current life stage (Baby / Kid / Young / Adult), target Tama. Output: either "not reachable from here" with the reason, or the step-by-step route:
+  - field (Baby → Kid)
+  - dominant Kid-stage food type (Kid → Young)
+  - cumulative care-mistake band (Young → Adult)
+  - the secret-character connection rule where it applies
+  - field unlock levels where the target needs a non-starting field
+- **Tama Cell preview.** Pick a Tama and the app shows what its Tama Cell looks like on the way there: field cell icons (leaf / bubble / cloud), food icons, mistake spirals, hunger rice balls and happy suns.
+- **Cell input (added to v1 on 2026-11-23, a scope change Katy approved).** The user enters what their Tama Cell currently shows (counts of field icons, food icons, care-mistake spirals, rice balls and suns) plus their shell and generation. The app shows what's still reachable. Example: 4 leaves + 1 carrot + 1 mistake → Land Kid → Toddle → Near Perfect → Mimitchi. Example: Purple Sky, 4 clouds, 1 mistake → no Perfect-care adults are reachable.
+
+**Architecture: one engine, several ways in.** The slider flow, the cell input and the Tama Cell preview all go through the same "what's reachable from this state?" logic. The state must hold **counts** (mistakes so far, suns, rice balls, food icon counts), not just bands, so the cell input can use it. Design the data model for counts from the start.
+
+**v2:** add the Forest, Tropical (Orange Tropics) and Glacier (White Glacier) shells and fields.
+
+**Look and feel:** PRETTY and very Tamagotchi. Pixel art, pastels, heavy retro 90s/00s web styling, monospace fonts, blinkies welcome. Design matters as much as function here.
+
+**Out of scope for now:** hunger and happiness drain rates and sick percentages. Ignore them even though the source material has them. Other features may come later, but only when Katy asks.
+
+---
+
+# Status
+
+Project set up 2026-11-23. Nothing built yet. The repo folder holds only this file and `memory.md`, and git isn't initialised.
+
+**Hosting (decided 2026-11-23):** Cloudflare **Workers with Static Assets**, which Cloudflare now recommends for new static sites and SPAs. Don't use Cloudflare Pages. Use a **personal** Cloudflare account, never anything tied to Bytes. Deploy with Wrangler, Cloudflare's command-line tool. Set `not_found_handling = "single-page-application"` in the Wrangler config so refreshing a deep URL doesn't 404. Real URL paths are therefore fine, and hash routing isn't needed. Check the current free-plan limits at deploy time. Part of the point is learning: Cloudflare is a colleague's (Max's) area at work, so explain Cloudflare concepts as they come up.
+
+**Tech stack (decided 2026-11-23):** Vite + React + TypeScript, built as a fully static site with no server or backend. All evolution data is fixed, so nothing needs a server, and any static host will work. Use TypeScript types to describe the evolution data (e.g. every Young has exactly four adults), so the editor catches missing or misspelled entries.
+
+**Path finder input flow (decided 2026-11-23):**
+1. **Shell** (Water / Land / Sky).
+2. **Stage slider:** Baby → Kid → Young → Adult.
+3. **Stage-dependent follow-ups:**
+   - **Baby:** nothing more. Show every Kid, Young and Adult on that shell. Paths through a not-yet-unlocked field are shown but tagged locked (e.g. "🔒 needs planet Lv.6"). Don't ask for the planet level.
+   - **Kid:** ask "which field is it being raised in?". That fixes the Kid, so show that field's 4 Youngs and their Adults.
+   - **Young:** ask the field AND "what has it mostly eaten?" (the field's food types plus a "mostly default pellets / mixed" option, which gives Float, Sprout or Rocky). That gives exactly one Young, so show its 4 Adults plus the secret character if eligible. Ask about food rather than the Young's name on purpose: the original 3 shells display the Flap/Chirp Young names swapped.
+   - **Adult:** a reverse lookup. The user picks which adult they have, and the app shows the route backwards (field → food → care band) plus that Tama's Tama Cell. This is where the Tama Cell preview feature lives.
+
+**Cell input flow (decided 2026-11-23):**
+- Shell.
+- Generation: "Which Tama is this on your device? 1st / 2nd / 3rd or later". This maps to 1 / 2 / 3 available fields, so there's no need to ask the planet level.
+- Cell contents: field icons, food icons by type, mistake spirals, rice balls and suns.
+- **Stage:** if there are fewer than 4 field icons, infer Baby automatically. Otherwise ask one yes/no question: "Has it evolved into a Young yet?" Don't try to infer Kid vs Young from the icons. A Kid's food isn't locked yet (1 carrot could still become Roar), while a Young's is, and an empty food row can be a pellets-only Young.
+
+**Secret characters (decided 2026-11-23):** show the secret as a **fifth, specially styled "✨ Secret" card** next to the four care-band adults, but only for eligible Youngs. Its step is "connect to 2 different shell colours during the Young stage", and care mistakes don't matter for it. In the data, store eligibility **once per shell** (e.g. Blue Water → Glide/Leap/Paddle), not as a fifth adult on each Young. Mermarintchi (Water: not Float), Chodracotchi (Land: Lick only), Yayacorntchi (Sky: not Rocky).
+
+**Styling (decided 2026-11-23):** plain CSS, no UI kit, replicating the recipe of Pixel UI (`@joacod/pixel-ui`, Katy's favourite reference) in a pastel Tamagotchi palette. The ingredients, taken from Pixel UI's published `theme.css`:
+- Unifontex pixel font (`@fontsource/unifontex`)
+- colour palette as CSS custom properties (pastel Tama colours instead of Pixel UI's NES primaries)
+- notched pixel corners on buttons and text boxes, which are a must-have. Draw them with four zero-blur `box-shadow`s offset 2px up/down/left/right using `currentColor`, so they recolour automatically. Avoid NES.css's SVG `border-image`, which bakes the colour in.
+- hard-edged offset shadows with no blur (e.g. `4px 4px 0 0`)
+- everything on an 8px spacing grid
+- stepped animations (`steps(4, end)`) instead of smooth easing
+
+Use `*.module.css` files for component-scoped styles. Use native `<select>` dropdowns to start. Only add Base UI (unstyled, accessible components) for dropdowns if the native open-list looks too out of place.
+
+Look references: Pixel UI, RetroUI, PixelactUI, NES.css (corners only) and Katy's Tina Huang screenshots (pixel headings, monospace body, chunky framed panels, coloured panel header bars). Avoid: 8bitcn and PEEXEL, plus snes.css, which is too big and blocky. Keep it cute, not chunky.
+
+---
+
+# Project rules
+
+- **The Tamagotchi fandom wiki is the source of truth for evolution data.** Katy is the final judge on conflicts. When the wiki and another source disagree, surface it to her. Don't pick silently.
+- **Reference material** sits in `../source-materials/`, at the working root, never committed:
+  - A Tamagotchi Paradise infographic (Water, Land and Sky; credits the fandom wiki).
+  - A TamaVault PDF covering all six shells. It's useful but secondary, and it contains at least one known error about field unlock levels.
+- **Field unlock order per shell** (source: the wiki's "Tamagotchi Paradise/Unlocks and Missions" page, confirmed by Katy 2026-11-23; overrides the PDF):
+
+  | Shell | Starting field | Unlocks at Lv.4 | Unlocks at Lv.6 |
+  |---|---|---|---|
+  | Blue Water | Water | Sky | Land |
+  | Pink Land | Land | Water | Sky |
+  | Purple Sky | Sky | Land | Water |
+
+- **Planet levels are goal-based, not one per adult.** Lv.1 = first Kid, Lv.2 = first Young, Lv.3 = first Adult, Lv.4 = breed or get a new egg, Lv.5 = switch fields for the first time, Lv.6–10 = raise your 2nd to 6th Adult. So a Tama's generation predicts its fields: the 1st Tama has the starting field only, the 2nd has 2 fields, and the 3rd or later has all 3.
+- **Reading the wiki:** normal page URLs on `tamagotchi.fandom.com` are behind a Cloudflare bot check, so `curl` or WebFetch gets a "Just a moment…" page. Use the MediaWiki API instead: `https://tamagotchi.fandom.com/api.php?action=parse&page=<Page_Name>&prop=wikitext&format=json&formatversion=2`.
+
+- **Character images:** use the fandom wiki's images, downloaded and served from the app itself. Never hotlink. Credit Bandai and the wiki, and include a "fan-made, not affiliated with Bandai" disclaimer. Keep every image in one folder, named by character ID, so they can be swapped for original art later. Context: the images are Bandai's copyright, and the wiki's CC BY-SA licence covers its text only.
+- **Keep it non-commercial.** No ads and no monetisation. That's what keeps the image-use risk low.
+- **No paid hosting or services** without Katy's explicit OK (personal-layer rule).
+- **Keep the evolution data separate from the UI.** Put it in its own data file or module. Code it as a tree with exceptions (secret characters, field unlocks), and work out reachability by walking backwards from the target.
+- **Build time:** when git is initialised, add `CC-Session-Logs/` to `.gitignore`. Scaffolders such as `create-next-app` refuse a non-empty folder, so either use the merge/force option or scaffold first and then move the `.md` files in.
+
+---
+
+# Open questions / things to work out
+
+*(Living list — add and remove as we go.)*
+
+- A custom domain, later and optional. Katy is interested in learning DNS, and this is where the app overlaps with real Cloudflare work. A domain costs money, so flag the price and wait for Katy's OK first.
+- Deploy pipeline: Workers Builds (Cloudflare's built-in CI) or a GitHub Actions workflow.
+- The exact pastel palette. Pick it at build time, ideally from Tamagotchi Paradise shell colours.
+- What each Tama's Tama Cell looks like in detail, to confirm against the wiki.
+
+---
+
+# Learned Preferences
+
+*Populated over time via /preserve. Rules that apply to every session in this project.*

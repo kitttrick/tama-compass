@@ -1,0 +1,35 @@
+# Memory Log
+
+*Session records and decisions. Dated, chronological, most recent at bottom. Read on demand — not auto-loaded every session.*
+
+## 2026-11-23 — Project created
+Plan signed off (no PRD). The agreed approach is a retro, pixel-art, pastel web app with two features for v1: a path finder (shell + life stage + target Tama → reachable? + steps) and a Tama Cell preview. It covers the Water, Land and Sky shells, with Forest, Tropical and Glacier in v2.
+
+## 2026-11-23 — Data and image decisions
+The fandom wiki is the source of truth, and Katy judges conflicts. Drain rates are out of scope. Katy confirmed the field unlock order: on Water and Land shells, Sky unlocks at Lv.4 and the remaining field at Lv.6. On the Sky shell, Land unlocks at Lv.4 and Water at Lv.6. This corrects the TamaVault PDF. Wiki character images will be used, credited to Bandai and the wiki, self-hosted (not hotlinked) and kept non-commercial. Katy accepted the low takedown risk.
+
+## 2026-11-23 — Tech stack chosen
+Vite + React + TypeScript, built as a static site with no backend. Next.js was ruled out because its server features aren't needed, since all the data is fixed. Plain HTML/JS was ruled out because the path finder's linked dropdowns get fiddly without a framework. Vite's role is to compile TypeScript and JSX, bundle the npm libraries for the browser, and provide the local dev server.
+
+## 2026-11-23 — Styling chosen
+Plain CSS replicating Pixel UI's recipe (Unifontex font, notched corners via four `currentColor` box-shadows, hard no-blur shadows, 8px grid, `steps()` animations) in a pastel Tama palette. These kits were rejected as dependencies:
+- **NES.css:** colours baked into 21 SVG border-images, and unmaintained since May 2022.
+- **Pixel UI itself:** 3 stars, one maintainer, and it pulls in Tailwind and Base UI.
+- **PixelactUI and 8bitcn:** built on shadcn and Tailwind.
+
+Native `<select>` dropdowns for now, with Base UI only if needed later.
+
+## 2026-11-23 — Hosting chosen
+Cloudflare Workers with Static Assets, on a personal account. GitHub Pages was the original lean (free, same place as the repo, but it needs a public repo and a Vite `base` subpath). Cloudflare won as a learning opportunity: it's Max's area at work. Cloudflare Pages was ruled out because Cloudflare's own docs now steer new projects to Workers. Netlify was ruled out because of its credit-based free plan, which pauses sites when credits run out. A custom domain is a possible later add-on for learning DNS, but it's paid, so it needs Katy's OK.
+
+## 2026-11-23 — Path finder input flow designed
+Katy designed the flow: shell → stage slider (Baby/Kid/Young/Adult) → stage-specific follow-ups. Kid asks for the field. Young asks for the field plus the main food, which avoids the device's Flap/Chirp name swap. At Baby, locked fields are shown with a lock tag rather than asking for the planet level. Adult does a reverse lookup ("how did I get this one?") and shows the Tama Cell, which merges the two v1 features.
+
+## 2026-11-23 — Secret characters display
+The secret character shows as a fifth "✨ Secret" card alongside the four care-band adults, only for eligible Youngs. The data stores eligibility once per shell rather than duplicating it on each Young.
+
+## 2026-11-23 — Correction: Pink Land field unlock order
+The earlier "Data and image decisions" entry was wrong for Pink Land. Claude had filled in the Water and Land shell orders from the PDF, and only the Sky shell order had actually been confirmed by Katy. The wiki (Unlocks and Missions page) gives Pink Land as Water at Lv.4 and Sky at Lv.6. Katy confirmed the wiki order. Blue Water (Sky@4, Land@6) and Purple Sky (Land@4, Water@6) already matched.
+
+## 2026-11-23 — Cell input feature added to v1
+This is a scope change to the signed-off plan, approved by Katy. The user enters their current Tama Cell contents, shell and generation (1st / 2nd / 3rd+ Tama on the device), and the app shows what's still reachable. The stage is inferred as Baby when there are fewer than 4 field icons; otherwise the app asks "evolved into a Young yet?". The engine must work with counts, not bands. The generation question replaces asking for the planet level, because levels are goal-based: Lv.4 comes from starting the 2nd generation and Lv.6 from raising the 2nd adult. Claude had wrongly assumed one level per adult until Katy corrected it with the wiki.
