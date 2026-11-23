@@ -32,7 +32,7 @@ A fan-made companion tool for the physical Tamagotchi Paradise toy. It's a refer
 
 # Status
 
-Project set up 2026-11-23. Nothing built yet. The repo folder holds only this file and `memory.md`, and git isn't initialised.
+Project set up 2026-11-23. Scaffolded the same day with create-vite (react-ts template: Vite 8, React 19, TypeScript 7, oxlint for linting). The starter demo page is still in place, and no app code is written yet. Git is initialised locally on `main`. There's no GitHub remote yet: creating one is a separate step and needs Katy's OK. Commands: `npm run dev` (local preview at localhost:5173), `npm run build` (type-check + production build into `dist/`), `npm run lint`.
 
 **Hosting (decided 2026-11-23):** Cloudflare **Workers with Static Assets**, which Cloudflare now recommends for new static sites and SPAs. Don't use Cloudflare Pages. Use a **personal** Cloudflare account, never anything tied to Bytes. Deploy with Wrangler, Cloudflare's command-line tool. Set `not_found_handling = "single-page-application"` in the Wrangler config so refreshing a deep URL doesn't 404. Real URL paths are therefore fine, and hash routing isn't needed. Check the current free-plan limits at deploy time. Part of the point is learning: Cloudflare is a colleague's (Max's) area at work, so explain Cloudflare concepts as they come up.
 
