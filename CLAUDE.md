@@ -32,7 +32,16 @@ A fan-made companion tool for the physical Tamagotchi Paradise toy. It's a refer
 
 # Status
 
-Project set up 2026-11-23. Scaffolded the same day with create-vite (react-ts template: Vite 8, React 19, TypeScript 7, oxlint for linting). The starter demo page is still in place, and no app code is written yet. Git is initialised locally on `main`. There's no GitHub remote yet: creating one is a separate step and needs Katy's OK. Commands: `npm run dev` (local preview at localhost:5173), `npm run build` (type-check + production build into `dist/`), `npm run lint`.
+Project set up 2026-11-23. Scaffolded the same day with create-vite (react-ts template: Vite 8, React 19, TypeScript 7, oxlint for linting). All v1 evolution data is in `src/data/` (51 characters). The reachability engine is in `src/engine/reachability.ts` (2026-11-25), with tests alongside it. The starter demo page is still in place, and no screens are built yet. Git is local only, with branches `main`, `data-model` and `reachability-engine` (the newest, based on `data-model`). There's no GitHub remote yet: creating one is a separate step and needs Katy's OK. Commands: `npm run dev` (local preview at localhost:5173), `npm run build` (type-check + production build into `dist/`), `npm run lint`, `npm test` (Node's built-in test runner, no extra packages).
+
+**Imports use `.ts` extensions** (`'./types.ts'`, not `'./types'`). Node runs the tests straight from the TypeScript files and needs the real extension. Test files are type-checked by `tsconfig.node.json`, not the app config.
+
+**Engine rules (all confirmed by Katy from the device, 2026-11-25):**
+- At Kid stage the Young goes to whichever food pile has the most icons. Late feeding can still change it, so every Young in the field stays reachable.
+- Food from other fields still shows in the cell, but all of it counts as one "undetermined" pile. If that pile wins or ties, it's the default Young. A tie between any piles also gives the default Young.
+- A Young can't switch field. Only a Kid can.
+- Perfect needs 0 care mistakes **and** 5+ rice ball and 5+ sun fills. 0 mistakes with 5 rice and 4 sun is Near perfect.
+- Care mistakes never go down, so a band stays reachable until its maximum is passed. Heavy neglect is always reachable, and secrets ignore mistakes.
 
 **Hosting (decided 2026-11-23):** Cloudflare **Workers with Static Assets**, which Cloudflare now recommends for new static sites and SPAs. Don't use Cloudflare Pages. Use a **personal** Cloudflare account, never anything tied to Bytes. Deploy with Wrangler, Cloudflare's command-line tool. Set `not_found_handling = "single-page-application"` in the Wrangler config so refreshing a deep URL doesn't 404. Real URL paths are therefore fine, and hash routing isn't needed. Check the current free-plan limits at deploy time. Part of the point is learning: Cloudflare is a colleague's (Max's) area at work, so explain Cloudflare concepts as they come up.
 
@@ -75,7 +84,7 @@ Look references: Pixel UI, RetroUI, PixelactUI, NES.css (corners only) and Katy'
 - **Reference material** sits in `../source-materials/`, at the working root, never committed:
   - A Tamagotchi Paradise infographic (Water, Land and Sky; credits the fandom wiki).
   - A TamaVault PDF covering all six shells. It's useful but secondary, and it contains at least one known error about field unlock levels.
-- **Field unlock order per shell** (source: the wiki's "Tamagotchi Paradise/Unlocks and Missions" page, confirmed by Katy 2026-11-23; overrides the PDF):
+- **Field unlock order per shell** (source: the wiki's "Tamagotchi Paradise/Unlocks and Missions" page, which overrides the PDF. Katy confirmed the Purple Sky row herself on 2026-11-23; the other two rows come from the wiki only):
 
   | Shell | Starting field | Unlocks at Lv.4 | Unlocks at Lv.6 |
   |---|---|---|---|

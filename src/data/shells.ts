@@ -6,7 +6,7 @@ import { sky } from './fields/sky.ts'
 export const fields: Record<FieldId, Field> = { water, land, sky }
 
 // Field unlock order: wiki "Tamagotchi_Paradise/Unlocks_and_Missions",
-// confirmed by Katy 2026-11-23. Secret characters: wiki character list, where
+// Katy confirmed the Purple Sky order herself (2026-11-23). Secret characters: wiki character list, where
 // each needs the shell to connect with two *different* shell colours during the
 // Young stage. Care mistakes don't matter for them.
 export const shells: Record<ShellId, Shell> = {
