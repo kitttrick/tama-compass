@@ -26,6 +26,14 @@ export function careRule(band: CareBand): string {
   return mistakes + fills
 }
 
+/** Short form for cards, e.g. "2-5 care mistakes". */
+export function careShort(band: CareBand): string {
+  const { minMistakes: min, maxMistakes: max, minHungerFills, minHappyFills } = careBands[band]
+  const range = max === Infinity ? `${min}+` : min === max ? `${min}` : `${min}-${max}`
+  const fills = minHungerFills ? `, ${minHungerFills}+ rice balls, ${minHappyFills}+ suns` : ''
+  return `${range} care mistakes${fills}`
+}
+
 /** The tags a route carries, e.g. a locked field or a field switch. */
 export function routeTags(route: Route): string[] {
   const tags: string[] = []

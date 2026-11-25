@@ -15,7 +15,7 @@ export function AdultRoute({ routes }: { routes: Route[] }) {
   return (
     <div className={`${styles.route} pixel`} data-field={first.field}>
       <ul className={styles.cards}>
-        <AdultCard route={first} />
+        <AdultCard routes={routes} />
       </ul>
       <ol className={styles.steps}>
         <li>
