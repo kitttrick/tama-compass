@@ -1,4 +1,4 @@
-import type { CareBand } from './types'
+import type { CareBand } from './types.ts'
 
 // From the wiki: care mistakes count from the Kid stage onwards and max out
 // at 6 in the Tama Cell. Perfect care also needs the Hunger (rice ball) and

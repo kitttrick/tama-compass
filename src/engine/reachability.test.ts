@@ -1,0 +1,115 @@
+// Run with `npm test` (Node's built-in test runner, no extra packages).
+import { describe, it } from 'node:test'
+import assert from 'node:assert/strict'
+import { findReachable, dominantYoung, currentBand, type Route } from './reachability.ts'
+import { fields, shells } from '../data/shells.ts'
+
+const names = (routes: Route[]) => routes.map((r) => r.adultName)
+const isPerfect = (r: Route) => r.outcome.kind === 'care' && r.outcome.band === 'perfect'
+
+describe("Katy's examples", () => {
+  it('4 leaves + 1 carrot + 1 mistake is on track for Mimitchi', () => {
+    const result = findReachable({
+      shell: 'pink-land', stage: 'kid', generation: 1, field: 'land',
+      foodIcons: { carrot: 1 }, careMistakes: 1,
+    })
+    assert.equal(result.onTrackFor?.adultName, 'Mimitchi')
+    assert.equal(result.onTrackFor?.young, 'toddle')
+  })
+
+  it('Purple Sky, 4 clouds, 1 mistake has no Perfect adults left', () => {
+    const result = findReachable({ shell: 'purple-sky', stage: 'kid', field: 'sky', careMistakes: 1 })
+    assert.ok(result.routes.length > 0)
+    assert.equal(result.routes.filter(isPerfect).length, 0)
+  })
+})
+
+describe('Baby', () => {
+  it('unknown generation shows all three fields, tagging the locked ones', () => {
+    const { routes } = findReachable({ shell: 'blue-water', stage: 'baby' })
+    // 3 fields x 16 adults, plus Mermarintchi once per eligible Young (3).
+    assert.equal(routes.length, 48 + 3)
+    assert.ok(routes.filter((r) => r.field === 'water').every((r) => r.lockedUntilLevel === undefined))
+    assert.ok(routes.filter((r) => r.field === 'sky').every((r) => r.lockedUntilLevel === 4))
+    assert.ok(routes.filter((r) => r.field === 'land').every((r) => r.lockedUntilLevel === 6))
+  })
+
+  it('1st generation only has the starting field, with nothing tagged', () => {
+    const { routes } = findReachable({ shell: 'blue-water', stage: 'baby', generation: 1 })
+    assert.equal(routes.length, 16 + 3)
+    assert.ok(routes.every((r) => r.field === 'water' && r.lockedUntilLevel === undefined))
+  })
+})
+
+describe('Kid', () => {
+  it('other unlocked fields need a field switch; ones not unlocked are hidden', () => {
+    const { routes } = findReachable({ shell: 'blue-water', stage: 'kid', generation: 2, field: 'water' })
+    assert.ok(routes.filter((r) => r.field === 'water').every((r) => !r.needsFieldSwitch))
+    assert.ok(routes.filter((r) => r.field === 'sky').every((r) => r.needsFieldSwitch))
+    assert.equal(routes.filter((r) => r.field === 'land').length, 0)
+  })
+
+  it("a Kid outside its shell's home field needs a switch to reach the secret", () => {
+    const { routes } = findReachable({ shell: 'pink-land', stage: 'kid', generation: 2, field: 'water' })
+    const secrets = routes.filter((r) => r.adultName === 'Chodracotchi')
+    assert.equal(secrets.length, 3)
+    assert.ok(secrets.every((r) => r.needsFieldSwitch))
+  })
+
+  it('a field not unlocked for its generation is rejected', () => {
+    assert.throws(() => findReachable({ shell: 'blue-water', stage: 'kid', generation: 1, field: 'sky' }))
+  })
+})
+
+describe('Young', () => {
+  it('an eligible Young can still reach the secret, even at max mistakes', () => {
+    const { routes } = findReachable({
+      shell: 'blue-water', stage: 'young', field: 'water', young: 'glide', careMistakes: 6,
+    })
+    assert.equal(routes.length, 2)
+    assert.ok(names(routes).includes('Mermarintchi'))
+    assert.ok(routes.some((r) => r.outcome.kind === 'care' && r.outcome.band === 'neglect'))
+  })
+
+  it('the default-diet Young has no secret', () => {
+    const { routes } = findReachable({ shell: 'blue-water', stage: 'young', field: 'water', young: 'float' })
+    assert.equal(routes.length, 4)
+    assert.ok(!names(routes).includes('Mermarintchi'))
+  })
+
+  it("a Young from a different field is rejected", () => {
+    assert.throws(() => findReachable({ shell: 'blue-water', stage: 'young', field: 'water', young: 'roar' }))
+  })
+
+  it('rejects a negative mistake count', () => {
+    assert.throws(() => findReachable({ shell: 'blue-water', stage: 'baby', careMistakes: -1 }))
+  })
+})
+
+describe('helpers', () => {
+  it('a food tie or no food gives the default Young', () => {
+    assert.equal(dominantYoung(fields.land, { carrot: 2, meat: 2 }).id, 'sprout')
+    assert.equal(dominantYoung(fields.land, {}).id, 'sprout')
+    assert.equal(dominantYoung(fields.land, { worm: 3, meat: 1 }).id, 'lick')
+  })
+
+  it('Perfect needs 5+ rice ball and sun fills as well as 0 mistakes', () => {
+    assert.equal(currentBand(0), 'near-perfect')
+    assert.equal(currentBand(0, 5, 4), 'near-perfect')
+    assert.equal(currentBand(0, 5, 5), 'perfect')
+    assert.equal(currentBand(1), 'near-perfect')
+    assert.equal(currentBand(2), 'moderate')
+    assert.equal(currentBand(5), 'moderate')
+    assert.equal(currentBand(6), 'neglect')
+  })
+})
+
+describe('data sanity', () => {
+  it('has 51 unique characters (48 adults + 3 secrets), matching the wiki', () => {
+    const adults = Object.values(fields).flatMap((f) => f.youngs.flatMap((y) => Object.values(y.adults).map((a) => a.id)))
+    const secrets = Object.values(shells).map((s) => s.secret.id)
+    const all = [...adults, ...secrets]
+    assert.equal(all.length, 51)
+    assert.equal(new Set(all).size, 51)
+  })
+})

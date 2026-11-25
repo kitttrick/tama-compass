@@ -1,4 +1,4 @@
-import type { Field } from '../types'
+import type { Field } from '../types.ts'
 
 // Source: tamagotchi.fandom.com/wiki/Tamagotchi_Paradise/Character_list
 // (Land, Water and Sky Versions → Young Stage and Adult Stage → Land Field).

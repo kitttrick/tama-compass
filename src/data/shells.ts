@@ -1,7 +1,7 @@
-import type { Field, FieldId, Shell, ShellId } from './types'
-import { water } from './fields/water'
-import { land } from './fields/land'
-import { sky } from './fields/sky'
+import type { Field, FieldId, Shell, ShellId } from './types.ts'
+import { water } from './fields/water.ts'
+import { land } from './fields/land.ts'
+import { sky } from './fields/sky.ts'
 
 export const fields: Record<FieldId, Field> = { water, land, sky }
 
