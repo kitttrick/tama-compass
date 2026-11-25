@@ -1,6 +1,7 @@
 // Run with `npm test` (Node's built-in test runner, no extra packages).
 import { describe, it } from 'node:test'
 import assert from 'node:assert/strict'
+import { existsSync } from 'node:fs'
 import { findReachable, dominantYoung, currentBand, type Route } from './reachability.ts'
 import { fields, shells } from '../data/shells.ts'
 
@@ -120,5 +121,14 @@ describe('data sanity', () => {
     const all = [...adults, ...secrets]
     assert.equal(all.length, 51)
     assert.equal(new Set(all).size, 51)
+  })
+
+  it('every character has a sprite in public/tamas/', () => {
+    const ids = [
+      ...Object.values(fields).flatMap((f) => f.youngs.flatMap((y) => Object.values(y.adults).map((a) => a.id))),
+      ...Object.values(shells).map((s) => s.secret.id),
+    ]
+    const missing = ids.filter((id) => !existsSync(new URL(`../../public/tamas/${id}.webp`, import.meta.url)))
+    assert.deepEqual(missing, [])
   })
 })

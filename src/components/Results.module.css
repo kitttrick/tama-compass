@@ -74,14 +74,20 @@
   background: var(--secret);
 }
 
+/* Sprites are 44-64px. Shown at exactly 2x (a whole-number scale), so each
+   source pixel becomes a crisp 2x2 block; "pixelated" stops the browser
+   smoothing them. */
 .sprite {
   display: grid;
   place-items: center;
-  width: 64px;
-  height: 64px;
-  font-size: 32px;
+  width: 136px;
+  height: 136px;
   background: var(--tint);
-  color: var(--tint-ink);
+}
+
+.sprite img {
+  transform: scale(2);
+  image-rendering: pixelated;
 }
 
 .band {

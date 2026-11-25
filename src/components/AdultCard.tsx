@@ -8,9 +8,9 @@ export function AdultCard({ route }: { route: Route }) {
 
   return (
     <li className={styles.card} data-secret={outcome.kind === 'secret' || undefined}>
-      {/* Placeholder until the wiki sprites land in public/tamas/{id}.png */}
-      <div className={styles.sprite} data-field={route.field} aria-hidden="true">
-        {route.adultName[0]}
+      {/* On-device sprites from the Tamagotchi Wiki, self-hosted (never hotlinked). */}
+      <div className={styles.sprite} data-field={route.field}>
+        <img src={`/tamas/${route.adultId}.webp`} alt="" />
       </div>
       <span className={styles.name}>{route.adultName}</span>
       <span className={styles.band}>{outcome.kind === 'secret' ? '✨ Secret' : bandLabel(outcome.band)}</span>
