@@ -1,0 +1,76 @@
+.counters {
+  display: flex;
+  flex-wrap: wrap;
+  gap: calc(var(--u) * 3);
+}
+
+.counter {
+  display: grid;
+  gap: 4px;
+}
+
+.number {
+  width: 96px;
+  font: inherit;
+  color: var(--ink);
+  background: var(--panel);
+  border: none;
+  border-radius: 0;
+  padding: 4px var(--u);
+  margin: 4px;
+  box-shadow:
+    0 -4px 0 0 var(--ink),
+    0 4px 0 0 var(--ink),
+    -4px 0 0 0 var(--ink),
+    4px 0 0 0 var(--ink);
+}
+
+.hint {
+  font-size: 16px;
+  color: var(--ink-soft);
+}
+
+/* One column of food counters per field, tinted in that field's colour. */
+.foodColumns {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+  gap: calc(var(--u) * 2);
+}
+
+.foodColumn {
+  display: grid;
+  gap: var(--u);
+  padding: calc(var(--u) * 2);
+  background: var(--tint);
+}
+
+.onTrack {
+  display: grid;
+  grid-template-columns: 1fr 240px;
+  gap: calc(var(--u) * 3);
+  align-items: center;
+  padding: calc(var(--u) * 3);
+  background: var(--secret);
+}
+
+.onTrack h3 {
+  font-size: 32px;
+  line-height: 1.25;
+  margin-bottom: var(--u);
+}
+
+.onTrack p {
+  margin: 0;
+}
+
+.onTrack strong {
+  font-weight: 400;
+  background: var(--panel);
+  padding: 0 4px;
+}
+
+@media (max-width: 600px) {
+  .onTrack {
+    grid-template-columns: 1fr;
+  }
+}

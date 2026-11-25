@@ -22,6 +22,37 @@
   color: var(--ink-soft);
 }
 
+.tabs {
+  display: flex;
+  justify-content: center;
+  gap: calc(var(--u) * 3);
+  margin-top: calc(var(--u) * 3);
+}
+
+.tab {
+  font: inherit;
+  color: var(--ink);
+  background: var(--panel);
+  border: none;
+  border-radius: 0;
+  padding: var(--u) calc(var(--u) * 3);
+  cursor: pointer;
+  box-shadow:
+    0 -4px 0 0 var(--ink),
+    0 4px 0 0 var(--ink),
+    -4px 0 0 0 var(--ink),
+    4px 0 0 0 var(--ink);
+  filter: drop-shadow(4px 4px 0 var(--hard-shadow));
+  transition: transform 120ms steps(4, end);
+}
+
+.tab[aria-current] {
+  background: var(--land-ink);
+  color: var(--panel);
+  transform: translate(4px, 4px);
+  filter: none;
+}
+
 .footer {
   text-align: center;
   color: var(--ink-soft);
