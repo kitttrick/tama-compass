@@ -1,0 +1,36 @@
+.page {
+  max-width: 1040px;
+  margin: 0 auto;
+  padding: calc(var(--u) * 4) calc(var(--u) * 2);
+  display: grid;
+  gap: calc(var(--u) * 4);
+}
+
+.header {
+  text-align: center;
+}
+
+.header h1 {
+  font-size: 48px;
+  line-height: 1.2;
+  color: var(--land-ink);
+  text-shadow: 4px 4px 0 var(--secret);
+}
+
+.header p {
+  margin: var(--u) 0 0;
+  color: var(--ink-soft);
+}
+
+.footer {
+  text-align: center;
+  color: var(--ink-soft);
+}
+
+.footer p {
+  margin: 0;
+}
+
+.footer a {
+  color: var(--sky-ink);
+}

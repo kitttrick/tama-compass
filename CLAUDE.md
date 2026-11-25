@@ -32,7 +32,7 @@ A fan-made companion tool for the physical Tamagotchi Paradise toy. It's a refer
 
 # Status
 
-Project set up 2026-11-23. Scaffolded the same day with create-vite (react-ts template: Vite 8, React 19, TypeScript 7, oxlint for linting). All v1 evolution data is in `src/data/` (51 characters). The reachability engine is in `src/engine/reachability.ts` (2026-11-25), with tests alongside it. The starter demo page is still in place, and no screens are built yet. Git is local only, with branches `main`, `data-model` and `reachability-engine` (the newest, based on `data-model`). There's no GitHub remote yet: creating one is a separate step and needs Katy's OK. Commands: `npm run dev` (local preview at localhost:5173), `npm run build` (type-check + production build into `dist/`), `npm run lint`, `npm test` (Node's built-in test runner, no extra packages).
+Project set up 2026-11-23. Scaffolded the same day with create-vite (react-ts template: Vite 8, React 19, TypeScript 7, oxlint for linting). All v1 evolution data is in `src/data/` (51 characters). The reachability engine is in `src/engine/reachability.ts` (2026-11-25), with tests alongside it. The starter demo page is still in place, and the path finder screen is built (`src/components/`). The cell input and Tama Cell preview screens aren't built yet. Git is local only, with branches `main`, `data-model` and `reachability-engine` (the newest, based on `data-model`). There's no GitHub remote yet: creating one is a separate step and needs Katy's OK. Commands: `npm run dev` (local preview at localhost:5173), `npm run build` (type-check + production build into `dist/`), `npm run lint`, `npm test` (Node's built-in test runner, no extra packages).
 
 **Imports use `.ts` extensions** (`'./types.ts'`, not `'./types'`). Node runs the tests straight from the TypeScript files and needs the real extension. Test files are type-checked by `tsconfig.node.json`, not the app config.
 
@@ -109,7 +109,9 @@ Look references: Pixel UI, RetroUI, PixelactUI, NES.css (corners only) and Katy'
 
 - A custom domain, later and optional. Katy is interested in learning DNS, and this is where the app overlaps with real Cloudflare work. A domain costs money, so flag the price and wait for Katy's OK first.
 - Deploy pipeline: Workers Builds (Cloudflare's built-in CI) or a GitHub Actions workflow.
-- The exact pastel palette. Pick it at build time, ideally from Tamagotchi Paradise shell colours.
+- The pastel palette. A first draft from the three shell colours is in `src/index.css` (2026-11-25); Katy hasn't reviewed it yet.
+- **The font is 2 MB.** Even UnifontEX's "latin" file covers a huge character range, so every visitor downloads 2 MB. Fix before deploying: subset it to just the characters the app uses (e.g. with `pyftsubset` from fonttools, which is an install, so ask first) and self-host the result.
+- The Young names on screen use the wiki's names. The original 3 shells show the Flap/Chirp names swapped on the device, so the Sky results may need a note.
 - What each Tama's Tama Cell looks like in detail, to confirm against the wiki.
 
 ---

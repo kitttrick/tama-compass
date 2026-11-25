@@ -1,0 +1,134 @@
+.groups {
+  display: grid;
+  gap: calc(var(--u) * 4);
+}
+
+.field {
+  padding: calc(var(--u) * 3);
+  background: var(--tint);
+}
+
+.fieldHeader {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: calc(var(--u) * 2);
+}
+
+.fieldHeader h3 {
+  font-size: 32px;
+  line-height: 1.25;
+  color: var(--tint-ink);
+}
+
+.tag {
+  display: inline-block;
+  padding: 0 var(--u);
+  margin-left: var(--u);
+  background: var(--panel);
+  color: var(--ink);
+  outline: 2px dashed var(--ink-soft);
+}
+
+.young {
+  margin-top: calc(var(--u) * 3);
+}
+
+.young h4 {
+  font-weight: 400;
+  margin: 0 0 calc(var(--u) * 2);
+}
+
+.young small {
+  font-size: 16px;
+  color: var(--ink-soft);
+}
+
+.cards {
+  list-style: none;
+  margin: 0;
+  padding: 4px;
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(160px, 1fr));
+  gap: calc(var(--u) * 3);
+}
+
+.card {
+  display: grid;
+  justify-items: center;
+  align-content: start;
+  gap: var(--u);
+  padding: calc(var(--u) * 2);
+  text-align: center;
+  background: var(--panel);
+  box-shadow:
+    0 -4px 0 0 var(--ink),
+    0 4px 0 0 var(--ink),
+    -4px 0 0 0 var(--ink),
+    4px 0 0 0 var(--ink);
+  filter: drop-shadow(4px 4px 0 var(--hard-shadow));
+  animation: pop 240ms steps(4, end);
+}
+
+.card[data-secret] {
+  background: var(--secret);
+}
+
+.sprite {
+  display: grid;
+  place-items: center;
+  width: 64px;
+  height: 64px;
+  font-size: 32px;
+  background: var(--tint);
+  color: var(--tint-ink);
+}
+
+.band {
+  color: var(--ink-soft);
+}
+
+.badge {
+  padding: 0 var(--u);
+  background: var(--ink);
+  color: var(--panel);
+}
+
+.route {
+  display: grid;
+  grid-template-columns: 200px 1fr;
+  gap: calc(var(--u) * 3);
+  align-items: start;
+  padding: calc(var(--u) * 3);
+  background: var(--tint);
+}
+
+.steps {
+  margin: 0;
+  padding-left: calc(var(--u) * 4);
+  display: grid;
+  gap: calc(var(--u) * 2);
+}
+
+.steps strong {
+  font-weight: 400;
+  background: var(--panel);
+  padding: 0 4px;
+}
+
+@media (max-width: 600px) {
+  .route {
+    grid-template-columns: 1fr;
+  }
+}
+
+@keyframes pop {
+  from {
+    opacity: 0;
+    transform: scale(0.6);
+  }
+  to {
+    opacity: 1;
+    transform: scale(1);
+  }
+}
