@@ -98,6 +98,8 @@ describe('helpers', () => {
     assert.equal(dominantYoung(fields.land, { carrot: 1, corn: 3 }).id, 'sprout')
     assert.equal(dominantYoung(fields.land, { carrot: 2, corn: 2 }).id, 'sprout')
     assert.equal(dominantYoung(fields.land, { carrot: 3, corn: 1 }).id, 'toddle')
+    // Different off-field foods add into one pile: 2 carrot vs 1 corn + 1 honey is a tie.
+    assert.equal(dominantYoung(fields.land, { carrot: 2, corn: 1, honey: 1 }).id, 'sprout')
   })
 
   it('Perfect needs 5+ rice ball and sun fills as well as 0 mistakes', () => {
