@@ -72,35 +72,29 @@ export function CellInput() {
   const [rice, setRice] = useState(0)
   const [suns, setSuns] = useState(0)
   const [isYoung, setIsYoung] = useState(false)
-  const [tieField, setTieField] = useState<FieldId | undefined>()
 
   const available = accessibleFields(shellId, generation).map((a) => a.field)
   const totalFood = Object.values(food).reduce((sum, n) => sum + (n ?? 0), 0)
 
-  // Only count icons for fields this generation can actually use.
-  const counts = available.map((f) => ({ field: f.id, count: fieldIcons[f.id] ?? 0 }))
-  const totalFieldIcons = counts.reduce((sum, c) => sum + c.count, 0)
-  const top = Math.max(...counts.map((c) => c.count))
-  const leaders = counts.filter((c) => c.count === top).map((c) => c.field)
+  // A Kid or Young always shows 4 icons of just one field (confirmed by Katy
+  // 2026-11-25), so that field is the one it's in. Anything else is a Baby.
+  // Only fields this generation can use are counted.
+  const fieldId = available.find((f) => (fieldIcons[f.id] ?? 0) === 4)?.id
+  const isBaby = !fieldId
 
-  // Fewer than 4 field icons: still a Baby. Otherwise it's in the field with the most.
-  const isBaby = totalFieldIcons < 4
-  const isTie = !isBaby && leaders.length > 1
-  const fieldId = isTie ? (tieField && leaders.includes(tieField) ? tieField : undefined) : leaders[0]
-
-  let state: TamaState | undefined
-  if (isBaby) {
+  let state: TamaState
+  if (!fieldId) {
     // Care mistakes only count from the Kid stage on.
     state = { shell: shellId, stage: 'baby', generation }
-  } else if (fieldId) {
+  } else {
     const field = fields[fieldId]
     const base = { shell: shellId, generation, field: fieldId, careMistakes: mistakes, foodIcons: food, hungerFills: rice, happyFills: suns }
     state = isYoung
       ? { ...base, stage: 'young', young: dominantYoung(field, food).id }
       : { ...base, stage: 'kid' }
   }
-  const result = state && findReachable(state)
-  const adultCount = result ? new Set(result.routes.map((r) => r.adultId)).size : 0
+  const result = findReachable(state)
+  const adultCount = new Set(result.routes.map((r) => r.adultId)).size
 
   function chooseShell(id: ShellId) {
     setShellId(id)
@@ -169,19 +163,9 @@ export function CellInput() {
           </div>
         </fieldset>
 
-        {isTie && (
-          <ChoiceGroup
-            legend="6. Which field is it in?"
-            name="tie-field"
-            choices={leaders.map((id) => ({ value: id, label: fields[id].name, tint: id }))}
-            value={fieldId ?? leaders[0]}
-            onChange={setTieField}
-          />
-        )}
-
         {!isBaby && (
           <ChoiceGroup
-            legend={`${isTie ? 7 : 6}. Has it evolved into a Young yet?`}
+            legend="6. Has it evolved into a Young yet?"
             name="is-young"
             choices={yesNo}
             value={isYoung ? 'yes' : 'no'}
@@ -192,14 +176,12 @@ export function CellInput() {
 
       <section className={finder.results} aria-labelledby="cell-results-heading">
         <h2 id="cell-results-heading" className={finder.resultsHeading} aria-live="polite">
-          {!result
-            ? 'Pick which field it’s in to see its future'
-            : isBaby
-              ? `Still a Baby (fewer than 4 field icons): ${adultCount} adults possible`
-              : `${adultCount} adults still reachable`}
+          {isBaby
+            ? `Still a Baby (no field has 4 icons yet): ${adultCount} adults possible`
+            : `${adultCount} adults still reachable`}
         </h2>
 
-        {result?.onTrackFor && (
+        {result.onTrackFor && (
           <div className={`${styles.onTrack} pixel`} data-field={result.onTrackFor.field}>
             <div>
               <h3>If it evolved right now…</h3>
@@ -218,7 +200,7 @@ export function CellInput() {
           </div>
         )}
 
-        {result && <RouteList routes={result.routes} />}
+        <RouteList routes={result.routes} />
       </section>
     </div>
   )

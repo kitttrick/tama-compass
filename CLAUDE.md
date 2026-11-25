@@ -60,7 +60,7 @@ Project set up 2026-11-23. Scaffolded the same day with create-vite (react-ts te
 - Shell.
 - Generation: "Which Tama is this on your device? 1st / 2nd / 3rd or later". This maps to 1 / 2 / 3 available fields, so there's no need to ask the planet level.
 - Cell contents: field icons, food icons by type, mistake spirals, rice balls and suns.
-- **Stage:** if there are fewer than 4 field icons, infer Baby automatically. Otherwise ask one yes/no question: "Has it evolved into a Young yet?" Don't try to infer Kid vs Young from the icons. A Kid's food isn't locked yet (1 carrot could still become Roar), while a Young's is, and an empty food row can be a pellets-only Young.
+- **Stage:** a Kid or Young always shows 4 icons of just one field (confirmed by Katy 2026-11-25), and that is the field it's in. If no field has 4 icons, infer Baby automatically. Otherwise ask one yes/no question: "Has it evolved into a Young yet?" Don't try to infer Kid vs Young from the icons. A Kid's food isn't locked yet (1 carrot could still become Roar), while a Young's is, and an empty food row can be a pellets-only Young.
 
 **Secret characters (decided 2026-11-23):** show the secret as a **fifth, specially styled "✨ Secret" card** next to the four care-band adults, but only for eligible Youngs. Its step is "connect to 2 different shell colours during the Young stage", and care mistakes don't matter for it. In the data, store eligibility **once per shell** (e.g. Blue Water → Glide/Leap/Paddle), not as a fifth adult on each Young. Mermarintchi (Water: not Float), Chodracotchi (Land: Roar/Toddle/Lick, not Sprout; the TamaVault PDF wrongly says Lick only), Yayacorntchi (Sky: not Rocky). The pattern is the same on every shell: any Young except the default-diet one.
 
