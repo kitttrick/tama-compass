@@ -1,6 +1,17 @@
 /* Global look: palette, font and the shared pixel recipe (after Pixel UI's
    theme.css). Component styles live in *.module.css next to each component. */
 
+/* Tama Pixel: UnifontEX trimmed to the ~115 characters the app shows
+   (10 KB instead of 2 MB). Rebuild with scripts/subset-font.py. OFL licence
+   in src/assets/fonts/OFL.txt. */
+@font-face {
+  font-family: 'Tama Pixel';
+  font-style: normal;
+  font-weight: 400;
+  font-display: swap;
+  src: url('./assets/fonts/tama-pixel.woff2') format('woff2');
+}
+
 :root {
   /* Palette: first draft, taken from the three v1 shell colours. */
   --ink: #3b2a4d;
@@ -22,9 +33,9 @@
 
   /* 8px grid: every gap and padding is a multiple of this. */
   --u: 8px;
-  --font: 'UnifontEX', ui-monospace, monospace;
+  --font: 'Tama Pixel', ui-monospace, monospace;
 
-  /* UnifontEX is drawn on a 16px grid, so it stays crisp at 16 and 32. */
+  /* Tama Pixel (UnifontEX) is drawn on a 16px grid, so it stays crisp at 16 and 32. */
   font: 16px/1.5 var(--font);
   color: var(--ink);
   background-color: var(--paper);

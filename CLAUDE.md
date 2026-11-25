@@ -65,7 +65,7 @@ Project set up 2026-11-23. Scaffolded the same day with create-vite (react-ts te
 **Secret characters (decided 2026-11-23):** show the secret as a **fifth, specially styled "✨ Secret" card** next to the four care-band adults, but only for eligible Youngs. Its step is "connect to 2 different shell colours during the Young stage", and care mistakes don't matter for it. In the data, store eligibility **once per shell** (e.g. Blue Water → Glide/Leap/Paddle), not as a fifth adult on each Young. Mermarintchi (Water: not Float), Chodracotchi (Land: Roar/Toddle/Lick, not Sprout; the TamaVault PDF wrongly says Lick only), Yayacorntchi (Sky: not Rocky). The pattern is the same on every shell: any Young except the default-diet one.
 
 **Styling (decided 2026-11-23):** plain CSS, no UI kit, replicating the recipe of Pixel UI (`@joacod/pixel-ui`, Katy's favourite reference) in a pastel Tamagotchi palette. The ingredients, taken from Pixel UI's published `theme.css`:
-- Unifontex pixel font (`@fontsource/unifontex`)
+- Unifontex pixel font, served as the trimmed "Tama Pixel" copy (see the font note under open questions)
 - colour palette as CSS custom properties (pastel Tama colours instead of Pixel UI's NES primaries)
 - notched pixel corners on buttons and text boxes, which are a must-have. Draw them with four zero-blur `box-shadow`s offset 2px up/down/left/right using `currentColor`, so they recolour automatically. Avoid NES.css's SVG `border-image`, which bakes the colour in.
 - hard-edged offset shadows with no blur (e.g. `4px 4px 0 0`)
@@ -111,7 +111,7 @@ Look references: Pixel UI, RetroUI, PixelactUI, NES.css (corners only) and Katy'
 - A custom domain, later and optional. Katy is interested in learning DNS, and this is where the app overlaps with real Cloudflare work. A domain costs money, so flag the price and wait for Katy's OK first.
 - Deploy pipeline: Workers Builds (Cloudflare's built-in CI) or a GitHub Actions workflow.
 - The pastel palette. A first draft from the three shell colours is in `src/index.css` (2026-11-25); Katy hasn't reviewed it yet.
-- **The font is 2 MB.** Even UnifontEX's "latin" file covers a huge character range, so every visitor downloads 2 MB. Fix before deploying: subset it to just the characters the app uses (e.g. with `pyftsubset` from fonttools, which is an install, so ask first) and self-host the result.
+- ~~The font is 2 MB~~ Fixed 2026-11-25: the app now uses **Tama Pixel**, UnifontEX trimmed to ~115 characters (10 KB) by `scripts/subset-font.py` and self-hosted from `src/assets/fonts/`. It is renamed because the OFL forbids modified copies using the Reserved Font Name "UnifontExMono". If the app starts showing a new character (another emoji or symbol), add it to `CHARS` in the script and re-run it, or it falls back to the system font. `@fontsource/unifontex` stays as a devDependency, only as the script's source.
 - The Young names on screen use the wiki's names. The original 3 shells show the Flap/Chirp names swapped on the device, so the Sky results may need a note.
 - What each Tama's Tama Cell looks like in detail, to confirm against the wiki.
 
