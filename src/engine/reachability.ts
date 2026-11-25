@@ -96,9 +96,21 @@ export function currentBand(careMistakes: number, hungerFills = 0, happyFills = 
   return band ?? 'neglect'
 }
 
-/** The Young its food icons point to. A tie, or no field food at all, gives the default Young. */
+/**
+ * The Young its food icons point to: whichever pile has the most icons.
+ * Food from other fields still shows in the cell, but counts as one
+ * "undetermined" pile (confirmed by Katy 2026-11-25). A tie, no food, or the
+ * undetermined pile winning all give the default Young.
+ */
 export function dominantYoung(field: Field, foodIcons: TamaState['foodIcons'] = {}): Young {
-  const counts = field.foodTypes.map((type) => ({ type: type.id, count: foodIcons[type.id] ?? 0 }))
+  const ownTypes = new Set<string>(field.foodTypes.map((type) => type.id))
+  const undetermined = Object.entries(foodIcons)
+    .filter(([type]) => !ownTypes.has(type))
+    .reduce((sum, [, count]) => sum + (count ?? 0), 0)
+  const counts: { type: Young['diet']; count: number }[] = [
+    ...field.foodTypes.map((type) => ({ type: type.id, count: foodIcons[type.id] ?? 0 })),
+    { type: 'default', count: undetermined },
+  ]
   const top = Math.max(...counts.map((c) => c.count))
   const leaders = counts.filter((c) => c.count === top)
   const diet = top > 0 && leaders.length === 1 ? leaders[0].type : 'default'

@@ -93,6 +93,13 @@ describe('helpers', () => {
     assert.equal(dominantYoung(fields.land, { worm: 3, meat: 1 }).id, 'lick')
   })
 
+  it("other fields' food counts as an undetermined pile (Katy, 2026-11-25)", () => {
+    assert.equal(dominantYoung(fields.land, { corn: 4 }).id, 'sprout')
+    assert.equal(dominantYoung(fields.land, { carrot: 1, corn: 3 }).id, 'sprout')
+    assert.equal(dominantYoung(fields.land, { carrot: 2, corn: 2 }).id, 'sprout')
+    assert.equal(dominantYoung(fields.land, { carrot: 3, corn: 1 }).id, 'toddle')
+  })
+
   it('Perfect needs 5+ rice ball and sun fills as well as 0 mistakes', () => {
     assert.equal(currentBand(0), 'near-perfect')
     assert.equal(currentBand(0, 5, 4), 'near-perfect')
