@@ -45,3 +45,6 @@ All three v1 fields (water.ts, land.ts, sky.ts) and shells.ts were written from 
 
 ## 2026-11-26 — Renamed to Tama Compass and live
 The reachability engine, path finder and cell input screens are built (16 tests). The app uses 51 self-hosted on-device sprites and a 10 KB trimmed "Tama Pixel" font. It is live at https://tama-compass.kitttrick.workers.dev (Katy's personal Cloudflare account; Worker `tama-compass`, subdomain `kitttrick`, both renamed by Katy in the dashboard). Code is in private repo `kitttrick/tama-compass` on branch `reachability-engine`, not yet merged to `main`. On 26 Nov, Katy renamed the project from Tama Evolution to Tama Compass. The folders are still `tama-evolution/` until a fresh session started from the vault root renames them.
+
+## 2026-11-26 — Folders renamed to tama-compass
+Both project folders were renamed from `tama-evolution/` to `tama-compass/` (now `projects/personal/tama-compass/tama-compass/`), finishing the rename. `projects/personal/CLAUDE.md` and this project's CLAUDE.md were updated to match. Older session logs still mention the old folder name; they were left as a historical record.

@@ -1,6 +1,6 @@
 # Tama Compass
 
-*Renamed from "Tama Evolution" on 2026-11-26 (app, package, GitHub repo `kitttrick/tama-compass`, Cloudflare Worker). **Pending:** the folders are still `projects/personal/tama-evolution/tama-evolution/`; Katy will ask for the folder rename in a fresh session (not one running inside the folder). When renaming, also update folder paths in `projects/personal/CLAUDE.md` and anywhere else that points at the folder.*
+*Renamed from "Tama Evolution" on 2026-11-26 (app, package, GitHub repo `kitttrick/tama-compass`, Cloudflare Worker, and the folders, now `projects/personal/tama-compass/tama-compass/`).*
 
 A web app for Tamagotchi Paradise owners. Pick a shell, the current life stage and a target Tama, and it tells you whether the target is still reachable and exactly how to get there. It can also show what a given Tama's Tama Cell looks like.
 
