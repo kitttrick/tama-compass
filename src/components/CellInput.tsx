@@ -199,13 +199,14 @@ export function CellInput() {
               {[...groupBy(result.routes, (r) => r.adultId)]
                 .filter(([id]) => id === result.onTrackFor?.adultId)
                 .map(([id, routes]) => (
-                  <AdultCard key={id} routes={routes} />
+                  <AdultCard key={`${shellId}-${id}`} routes={routes} />
                 ))}
             </ul>
           </div>
         )}
 
-        <RouteList routes={result.routes} />
+        {/* Keyed by shell so the cards pop in again on every shell change. */}
+        <RouteList key={shellId} routes={result.routes} />
       </section>
     </div>
   )

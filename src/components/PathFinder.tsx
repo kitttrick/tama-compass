@@ -135,7 +135,7 @@ export function PathFinder() {
               : 'Pick an adult to see how to get it'
             : `${adultCount} adults still reachable`}
         </h2>
-        {stage === 'adult' ? adultRoutes.length > 0 && <AdultRoute routes={adultRoutes} /> : <RouteList routes={routes} />}
+        {stage === 'adult' ? adultRoutes.length > 0 && <AdultRoute routes={adultRoutes} /> : <RouteList key={shellId} routes={routes} />}
       </section>
     </div>
   )
