@@ -27,6 +27,13 @@
   --land-ink: #b2456f;
   --sky: #e2d4fc;
   --sky-ink: #6a4bb0;
+  /* v2 fields (first draft, 2026-11-26): jade, orange tropics, white glacier. */
+  --forest: #c8eed8;
+  --forest-ink: #2b6f4c;
+  --tropical: #ffdab5;
+  --tropical-ink: #a04d12;
+  --ice: #e2f1f6;
+  --ice-ink: #3a6b80;
   --secret: #fff0a8;
   --secret-ink: #96680a;
   --locked: #ebe6ef;
@@ -89,6 +96,21 @@ h3 {
 [data-field='sky'] {
   --tint: var(--sky);
   --tint-ink: var(--sky-ink);
+}
+
+[data-field='forest'] {
+  --tint: var(--forest);
+  --tint-ink: var(--forest-ink);
+}
+
+[data-field='tropical'] {
+  --tint: var(--tropical);
+  --tint-ink: var(--tropical-ink);
+}
+
+[data-field='ice'] {
+  --tint: var(--ice);
+  --tint-ink: var(--ice-ink);
 }
 
 .visually-hidden {

@@ -114,13 +114,34 @@ describe('helpers', () => {
   })
 })
 
+describe('v2 shells', () => {
+  it('White Glacier unlocks Tropical at Lv.4 and Forest at Lv.6', () => {
+    const { routes } = findReachable({ shell: 'white-glacier', stage: 'baby' })
+    assert.ok(routes.filter((r) => r.field === 'ice').every((r) => r.lockedUntilLevel === undefined))
+    assert.ok(routes.filter((r) => r.field === 'tropical').every((r) => r.lockedUntilLevel === 4))
+    assert.ok(routes.filter((r) => r.field === 'forest').every((r) => r.lockedUntilLevel === 6))
+  })
+
+  it('a Forest Roar grows into Forest adults, not Land ones', () => {
+    const { routes } = findReachable({ shell: 'jade-forest', stage: 'young', field: 'forest', young: 'roar' })
+    assert.deepEqual(names(routes), ['Forest Horhotchi', 'Konkotchi', 'Tigaotchi', 'Tanoontchi', 'Tatsutchi'])
+  })
+
+  it("the default Young can't become the secret", () => {
+    const { routes } = findReachable({ shell: 'orange-tropics', stage: 'young', field: 'tropical', young: 'sprout' })
+    assert.ok(!names(routes).includes('Manapatchi'))
+  })
+})
+
 describe('data sanity', () => {
-  it('has 51 unique characters (48 adults + 3 secrets), matching the wiki', () => {
+  it('has 101 unique characters (95 adults + 6 secrets), matching the wiki', () => {
     const adults = Object.values(fields).flatMap((f) => f.youngs.flatMap((y) => Object.values(y.adults).map((a) => a.id)))
     const secrets = Object.values(shells).map((s) => s.secret.id)
     const all = [...adults, ...secrets]
-    assert.equal(all.length, 51)
-    assert.equal(new Set(all).size, 51)
+    // 6 fields x 16 adult slots + 6 secrets. Kuchipatchi fills a slot in both
+    // Sky and Forest (wiki Predator page: "Sky, Forest"), so one fewer unique.
+    assert.equal(all.length, 102)
+    assert.equal(new Set(all).size, 101)
   })
 
   it('every character has a sprite in public/tamas/', () => {

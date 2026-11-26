@@ -2,8 +2,11 @@ import type { Field, FieldId, Shell, ShellId } from './types.ts'
 import { water } from './fields/water.ts'
 import { land } from './fields/land.ts'
 import { sky } from './fields/sky.ts'
+import { forest } from './fields/forest.ts'
+import { tropical } from './fields/tropical.ts'
+import { ice } from './fields/ice.ts'
 
-export const fields: Record<FieldId, Field> = { water, land, sky }
+export const fields: Record<FieldId, Field> = { water, land, sky, forest, tropical, ice }
 
 // Field unlock order: wiki "Tamagotchi_Paradise/Unlocks_and_Missions",
 // Katy confirmed the Purple Sky order herself (2026-11-23). Secret characters: wiki character list, where
@@ -33,5 +36,31 @@ export const shells: Record<ShellId, Shell> = {
     unlocksAtLevel4: 'land',
     unlocksAtLevel6: 'water',
     secret: { id: 'yayacorntchi', name: 'Yayacorntchi', field: 'sky', eligibleYoungs: ['flap', 'chirp', 'bumble'] },
+  },
+  // v2 shells. Unlock order: wiki Unlocks_and_Missions (Jade Forest; Tropics and
+  // Glacier). Each secret can't come from its field's default Young.
+  'jade-forest': {
+    id: 'jade-forest',
+    name: 'Jade Forest',
+    startingField: 'forest',
+    unlocksAtLevel4: 'land',
+    unlocksAtLevel6: 'water',
+    secret: { id: 'tatsutchi', name: 'Tatsutchi', field: 'forest', eligibleYoungs: ['roar', 'toddle', 'chirp'] },
+  },
+  'orange-tropics': {
+    id: 'orange-tropics',
+    name: 'Orange Tropics',
+    startingField: 'tropical',
+    unlocksAtLevel4: 'ice',
+    unlocksAtLevel6: 'forest',
+    secret: { id: 'manapatchi', name: 'Manapatchi', field: 'tropical', eligibleYoungs: ['roar', 'toddle', 'lick'] },
+  },
+  'white-glacier': {
+    id: 'white-glacier',
+    name: 'White Glacier',
+    startingField: 'ice',
+    unlocksAtLevel4: 'tropical',
+    unlocksAtLevel6: 'forest',
+    secret: { id: 'hobohorntchi', name: 'Hobohorntchi', field: 'ice', eligibleYoungs: ['roar', 'glide', 'toddle'] },
   },
 }

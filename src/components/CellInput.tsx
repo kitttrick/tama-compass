@@ -16,8 +16,10 @@ import styles from './CellInput.module.css'
 const MAX_FOOD_ICONS = 4 // the cell keeps the newest 4; the oldest drops off
 
 // Emoji stand-ins until the wiki's cell icons are downloaded.
-const FIELD_ICON: Record<FieldId, string> = { water: '🫧', land: '🍃', sky: '☁️' }
-const ICON_PLURAL = { bubble: 'bubbles', leaf: 'leaves', cloud: 'clouds' } as const
+const FIELD_ICON: Record<FieldId, string> = { water: '🫧', land: '🍃', sky: '☁️', forest: '🎋', tropical: '🌺', ice: '❄️' }
+const ICON_PLURAL = {
+  bubble: 'bubbles', leaf: 'leaves', cloud: 'clouds', bamboo: 'bamboo', hibiscus: 'hibiscuses', snowflake: 'snowflakes',
+} as const
 
 const shellChoices: Choice<ShellId>[] = Object.values(shells).map((s) => ({
   value: s.id,
@@ -74,6 +76,8 @@ export function CellInput() {
   const [isYoung, setIsYoung] = useState(false)
 
   const available = accessibleFields(shellId, generation).map((a) => a.field)
+  // Food from any of the shell's fields can show up in the cell.
+  const shellFields = accessibleFields(shellId).map((a) => a.field)
   const totalFood = Object.values(food).reduce((sum, n) => sum + (n ?? 0), 0)
 
   // A Kid or Young always shows 4 icons of just one field (confirmed by Katy
@@ -99,6 +103,7 @@ export function CellInput() {
   function chooseShell(id: ShellId) {
     setShellId(id)
     setFieldIcons({})
+    setFood({}) // each shell has its own food types
   }
 
   return (
@@ -134,7 +139,7 @@ export function CellInput() {
             4. Food icons in the cell <small className={styles.hint}>({totalFood} of {MAX_FOOD_ICONS})</small>
           </legend>
           <div className={styles.foodColumns}>
-            {Object.values(fields).map((f) => (
+            {shellFields.map((f) => (
               <div key={f.id} className={styles.foodColumn} data-field={f.id}>
                 {f.foodTypes.map((t) => {
                   const value = food[t.id] ?? 0
