@@ -24,7 +24,9 @@ A fan-made companion tool for the physical Tamagotchi Paradise toy. It's a refer
 
 **Architecture: one engine, several ways in.** The slider flow, the cell input and the Tama Cell preview all go through the same "what's reachable from this state?" logic. The state must hold **counts** (mistakes so far, suns, rice balls, food icon counts), not just bands, so the cell input can use it. Design the data model for counts from the start.
 
-**v2:** add the Forest, Tropical (Orange Tropics) and Glacier (White Glacier) shells and fields.
+**v2 (shipped 2026-11-26):** the Jade Forest, Orange Tropics and White Glacier shells, with the Forest, Tropical and Ice fields. New fields reuse Young species names (a Forest Roar is not a Land Roar), so always look a Young up through its field.
+
+**Neon Planets (parked 2026-11-26, Katy's call):** the fourth version (what Katy calls "space"), released 21 Nov 2026. It has three planets (Cosmic, New Tamagotchi Planet, Tamagotchi Planet) instead of fields, about 23 characters each, and its secret was still unknown on the wiki. Wait until more is known; Katy is getting one at the end of December. The engine can probably treat planets as fields, but the wording ("field", "Lv.4") would need to change for it.
 
 **Look and feel:** PRETTY and very Tamagotchi. Pixel art, pastels, heavy retro 90s/00s web styling, monospace fonts, blinkies welcome. Design matters as much as function here.
 

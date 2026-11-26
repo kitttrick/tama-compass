@@ -48,3 +48,12 @@ The reachability engine, path finder and cell input screens are built (16 tests)
 
 ## 2026-11-26 — Folders renamed to tama-compass
 Both project folders were renamed from `tama-evolution/` to `tama-compass/` (now `projects/personal/tama-compass/tama-compass/`), finishing the rename. `projects/personal/CLAUDE.md` and this project's CLAUDE.md were updated to match. Older session logs still mention the old folder name; they were left as a historical record.
+
+## 2026-11-26 — Auto-deploy via Workers Builds
+Deploys are automatic: Cloudflare Workers Builds is connected to `kitttrick/tama-compass` (Katy set it up in the dashboard). Every push to `main` runs `npm test && npm run build`, then `npx wrangler deploy`; a failing test blocks the deploy. The GitHub app is limited to this one repo, and Cloudflare generated its own deploy token. Chosen over GitHub Actions to avoid managing a long-lived API token. Pushing to `main` now means publishing, so it still needs Katy's OK.
+
+## 2026-11-26 — v2 shells live
+Jade Forest, Orange Tropics and White Glacier shipped (main `ee35ba7`): Forest, Tropical and Ice field data from the wiki, 50 new sprites, predator/prey tags (all checked against the wiki Predator page), 101 unique characters. Kuchipatchi is shared by Sky and Forest. Also fixed cell input showing every field's foods, and made the card pop animation replay on every shell change (Katy's choice).
+
+## 2026-11-26 — Neon Planets parked
+Katy confirmed "space" means the Neon Planets version and chose to leave it until more is known. She's getting one at the end of December. The wiki has its character list, but its secret character was still unknown.
