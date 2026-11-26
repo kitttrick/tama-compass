@@ -4,7 +4,7 @@
 {
   "$schema": "./node_modules/wrangler/config-schema.json",
   // The Worker's name in the dashboard, and the start of its workers.dev address.
-  "name": "tama-evolution",
+  "name": "tama-compass",
   // Which version of the Workers runtime's behaviour to use. Pinned so a
   // Cloudflare update can't change how the site behaves without us choosing to.
   "compatibility_date": "2026-11-26",
