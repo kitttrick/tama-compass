@@ -15,7 +15,7 @@ export default function App() {
   return (
     <div className={styles.page}>
       <header className={styles.header}>
-        <h1>✦ Tama Evolution ✦</h1>
+        <h1>✦ Tama Compass ✦</h1>
         <p>A Tamagotchi Paradise companion. {SCREENS[screen].intro}</p>
         <nav className={styles.tabs} aria-label="Screens">
           {(Object.keys(SCREENS) as Screen[]).map((id) => (
