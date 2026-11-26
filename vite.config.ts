@@ -1,7 +1,14 @@
+import { cloudflare } from '@cloudflare/vite-plugin'
 import react from '@vitejs/plugin-react'
 import { defineConfig } from 'vite'
 
 // https://vite.dev/config/
+// The Cloudflare plugin (after react, as Cloudflare's guide says) runs the dev
+// server in Cloudflare's own runtime and makes `npm run build` produce
+// something `wrangler deploy` can ship. It reads wrangler.jsonc.
 export default defineConfig({
-  plugins: [react()],
+  plugins: [react(), cloudflare({ viteEnvironment: { name: 'worker' } })],
+  environments: {
+    worker: { build: { sourcemap: true } },
+  },
 })

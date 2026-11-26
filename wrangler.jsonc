@@ -1,0 +1,16 @@
+// Cloudflare Workers config. Static assets only: no Worker script (no "main"),
+// so Cloudflare just serves the built files. Setup follows Cloudflare's
+// "React + Vite" guide, checked 2026-11-26.
+{
+  "$schema": "./node_modules/wrangler/config-schema.json",
+  // The Worker's name in the dashboard, and the start of its workers.dev address.
+  "name": "tama-evolution",
+  // Which version of the Workers runtime's behaviour to use. Pinned so a
+  // Cloudflare update can't change how the site behaves without us choosing to.
+  "compatibility_date": "2026-11-26",
+  "assets": {
+    // Any path that isn't a real file gets index.html, so refreshing a
+    // deep link never 404s.
+    "not_found_handling": "single-page-application"
+  }
+}

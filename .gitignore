@@ -25,3 +25,7 @@ dist-ssr
 
 # Claude Code session logs (live at the working root, never commit)
 CC-Session-Logs/
+
+# Cloudflare / Wrangler local state
+.wrangler
+.dev.vars*
