@@ -88,7 +88,3 @@
   color: var(--sky-ink);
 }
 
-/* Small inline icon, sitting on the text's baseline like a letter would. */
-.icon {
-  vertical-align: -2px;
-}
