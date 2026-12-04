@@ -37,19 +37,22 @@ export default function App() {
         </nav>
       </header>
 
-      {/* Katy's three favourite dividers, stacked to compare (2026-12-04). */}
-      <Divider kind="ascii" />
-      <Divider kind="rainbow" />
-      <Divider kind="lights" />
+      <Divider />
 
       <main>{screen === 'path-finder' ? <PathFinder /> : <CellInput />}</main>
 
-      <Divider kind="sparkle" />
 
       <footer className={styles.footer}>
-        <Divider kind="zigzag" />
         <LastUpdated />
         <BottomBlinkies />
+        <p className={styles.links}>
+          Spotted a bug or got an idea?{' '}
+          <a href="https://docs.google.com/forms/d/e/1FAIpQLSeIq3GheL7fU0eR1EnGI4zjBwCvwORn8eV8Er-kZpDcbWxtmA/viewform">
+            Send feedback
+          </a>
+          {' · '}
+          <a href="https://github.com/kitttrick/tama-compass">View on GitHub</a>
+        </p>
         <p>Fan-made and non-commercial. Not affiliated with or endorsed by Bandai.</p>
         <p>
           Tamagotchi and all characters are © Bandai. Evolution data and sprites from the{' '}

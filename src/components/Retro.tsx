@@ -1,4 +1,4 @@
-// Old-web decorations: dividers, a marquee, a sparkle trail, an
+// Old-web decorations: a lights divider, a marquee, a sparkle trail, an
 // under-construction banner and a last-updated stamp. All decorative bits
 // are hidden from screen readers, and anything that moves stops when
 // "Reduce motion" is on (the global rule in index.css, plus the trail's own
@@ -6,19 +6,9 @@
 import { useEffect } from 'react'
 import styles from './Retro.module.css'
 
-type DividerKind = 'rainbow' | 'sparkle' | 'zigzag' | 'ascii' | 'lights'
-
-const DIVIDER_TEXT: Partial<Record<DividerKind, string>> = {
-  sparkle: '✦ · ✦ · ✦ · ✦ · ✦ · ✦ · ✦',
-  ascii: '*~'.repeat(80) + '*',
-}
-
-export function Divider({ kind }: { kind: DividerKind }) {
-  return (
-    <div className={`${styles.divider} ${styles[kind]}`} aria-hidden="true">
-      {DIVIDER_TEXT[kind]}
-    </div>
-  )
+/** A pink and lilac string of lights chasing sideways, like the blinkie borders. */
+export function Divider() {
+  return <div className={styles.divider} aria-hidden="true" />
 }
 
 const MARQUEE_TEXT =

@@ -76,6 +76,10 @@
   margin: 0;
 }
 
+.footer .links {
+  margin-bottom: var(--u);
+}
+
 .footer a {
   color: var(--sky-ink);
 }
