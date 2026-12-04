@@ -3,7 +3,7 @@
 import { fields } from '../data/shells.ts'
 import type { Route } from '../engine/reachability.ts'
 import { AdultCard } from './AdultCard.tsx'
-import { careRule, dietLabel, orList, youngOf } from './labels.ts'
+import { careRule, dietLabel, orList, placeWord, youngOf } from './labels.ts'
 import styles from './Results.module.css'
 
 export function AdultRoute({ routes }: { routes: Route[] }) {
@@ -19,7 +19,7 @@ export function AdultRoute({ routes }: { routes: Route[] }) {
       </ul>
       <ol className={styles.steps}>
         <li>
-          Raise the Baby in the <strong>{field.name}</strong>.
+          Raise the Baby {placeWord(field) === 'planet' ? 'on' : 'in the'} <strong>{field.name}</strong>.
           {lock && <span className={styles.tag}>🔒 unlocks at planet Lv.{lock}</span>}
         </li>
         <li>

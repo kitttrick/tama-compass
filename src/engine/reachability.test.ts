@@ -133,15 +133,39 @@ describe('v2 shells', () => {
   })
 })
 
+describe('Neon Planets', () => {
+  it('starts on Cosmic, unlocks New Tamagotchi at Lv.4 and Tamagotchi at Lv.6', () => {
+    const { routes } = findReachable({ shell: 'neon-planets', stage: 'baby' })
+    assert.ok(routes.filter((r) => r.field === 'cosmic').every((r) => r.lockedUntilLevel === undefined))
+    assert.ok(routes.filter((r) => r.field === 'new-tamagotchi').every((r) => r.lockedUntilLevel === 4))
+    assert.ok(routes.filter((r) => r.field === 'tamagotchi').every((r) => r.lockedUntilLevel === 6))
+  })
+
+  it('a Piko Young can become Mimimimitchi, a Mech Young cannot', () => {
+    const piko = findReachable({ shell: 'neon-planets', stage: 'young', field: 'cosmic', young: 'piko' })
+    assert.deepEqual(names(piko.routes), ['Cosmitchi', 'Hoshimortchi', 'Uchutchi', 'Kumamutchi', 'Mimimimitchi'])
+    const mech = findReachable({ shell: 'neon-planets', stage: 'young', field: 'cosmic', young: 'mech' })
+    assert.ok(!names(mech.routes).includes('Mimimimitchi'))
+  })
+
+  it("a New Tamagotchi Planet Land Young grows into the original Land adults", () => {
+    const { routes } = findReachable({ shell: 'neon-planets', stage: 'young', field: 'new-tamagotchi', young: 'land' })
+    assert.deepEqual(names(routes), ['Meowtchi', 'Okojotchi', 'Molmotchi', 'Tenatchi'])
+  })
+})
+
 describe('data sanity', () => {
-  it('has 101 unique characters (95 adults + 6 secrets), matching the wiki', () => {
+  it('has 129 unique characters, matching the wiki', () => {
     const adults = Object.values(fields).flatMap((f) => f.youngs.flatMap((y) => Object.values(y.adults).map((a) => a.id)))
     const secrets = Object.values(shells).map((s) => s.secret.id)
     const all = [...adults, ...secrets]
-    // 6 fields x 16 adult slots + 6 secrets. Kuchipatchi fills a slot in both
-    // Sky and Forest (wiki Predator page: "Sky, Forest"), so one fewer unique.
-    assert.equal(all.length, 102)
-    assert.equal(new Set(all).size, 101)
+    // 9 fields/planets x 16 adult slots + 7 secrets = 151 slots. Kuchipatchi
+    // fills a slot in Sky and Forest (wiki Predator page: "Sky, Forest"), and
+    // Neon Planets' 48 slots bring only 28 new characters: all 16 on New
+    // Tamagotchi Planet and 5 on Tamagotchi Planet (Furawatchi and the Tama
+    // Young's four) already exist elsewhere.
+    assert.equal(all.length, 151)
+    assert.equal(new Set(all).size, 129)
   })
 
   it('every character has a sprite in public/tamas/', () => {

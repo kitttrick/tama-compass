@@ -5,8 +5,14 @@ import { sky } from './fields/sky.ts'
 import { forest } from './fields/forest.ts'
 import { tropical } from './fields/tropical.ts'
 import { ice } from './fields/ice.ts'
+import { cosmic } from './fields/cosmic.ts'
+import { newTamagotchi } from './fields/new-tamagotchi.ts'
+import { tamagotchi } from './fields/tamagotchi.ts'
 
-export const fields: Record<FieldId, Field> = { water, land, sky, forest, tropical, ice }
+export const fields: Record<FieldId, Field> = {
+  water, land, sky, forest, tropical, ice,
+  cosmic, 'new-tamagotchi': newTamagotchi, tamagotchi,
+}
 
 // Field unlock order: wiki "Tamagotchi_Paradise/Unlocks_and_Missions",
 // Katy confirmed the Purple Sky order herself (2026-11-23). Secret characters: wiki character list, where
@@ -62,5 +68,16 @@ export const shells: Record<ShellId, Shell> = {
     unlocksAtLevel4: 'tropical',
     unlocksAtLevel6: 'forest',
     secret: { id: 'hobohorntchi', name: 'Hobohorntchi', field: 'ice', eligibleYoungs: ['roar', 'glide', 'toddle'] },
+  },
+  // Neon Planets: planets instead of fields, working the same way. Lv.4 unlock:
+  // wiki Unlocks_and_Missions. Full order from Katy (2026-12-04). Secret: wiki
+  // character list ("Cannot evolve from Mech Young").
+  'neon-planets': {
+    id: 'neon-planets',
+    name: 'Neon Planets',
+    startingField: 'cosmic',
+    unlocksAtLevel4: 'new-tamagotchi',
+    unlocksAtLevel6: 'tamagotchi',
+    secret: { id: 'mimimimitchi', name: 'Mimimimitchi', field: 'cosmic', eligibleYoungs: ['piko', 'slithr', 'orbit'] },
   },
 }

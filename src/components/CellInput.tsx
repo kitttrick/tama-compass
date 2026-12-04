@@ -8,7 +8,7 @@ import { accessibleFields, dominantYoung, findReachable, type Generation, type T
 import { AdultCard } from './AdultCard.tsx'
 import { ChoiceGroup, type Choice } from './ChoiceGroup.tsx'
 import { RouteList } from './RouteList.tsx'
-import { groupBy } from './labels.ts'
+import { groupBy, shellPlaceWord } from './labels.ts'
 import finder from './PathFinder.module.css'
 import results from './Results.module.css'
 import styles from './CellInput.module.css'
@@ -16,9 +16,13 @@ import styles from './CellInput.module.css'
 const MAX_FOOD_ICONS = 4 // the cell keeps the newest 4; the oldest drops off
 
 // Emoji stand-ins until the wiki's cell icons are downloaded.
-const FIELD_ICON: Record<FieldId, string> = { water: '🫧', land: '🍃', sky: '☁️', forest: '🎋', tropical: '🌺', ice: '❄️' }
+const FIELD_ICON: Record<FieldId, string> = {
+  water: '🫧', land: '🍃', sky: '☁️', forest: '🎋', tropical: '🌺', ice: '❄️',
+  cosmic: '🪐', 'new-tamagotchi': '🌏', tamagotchi: '🌟',
+}
 const ICON_PLURAL = {
   bubble: 'bubbles', leaf: 'leaves', cloud: 'clouds', bamboo: 'bamboo', hibiscus: 'hibiscuses', snowflake: 'snowflakes',
+  cosmic: 'planet cells', 'new-tamagotchi': 'planet cells', tamagotchi: 'planet cells',
 } as const
 
 const shellChoices: Choice<ShellId>[] = Object.values(shells).map((s) => ({
@@ -75,6 +79,7 @@ export function CellInput() {
   const [suns, setSuns] = useState(0)
   const [isYoung, setIsYoung] = useState(false)
 
+  const place = shellPlaceWord(shellId)
   const available = accessibleFields(shellId, generation).map((a) => a.field)
   // Food from any of the shell's fields can show up in the cell.
   const shellFields = accessibleFields(shellId).map((a) => a.field)
@@ -119,13 +124,13 @@ export function CellInput() {
         />
 
         <fieldset className={finder.group}>
-          <legend className={finder.legend}>3. Field icons in the cell</legend>
+          <legend className={finder.legend}>3. {place === 'planet' ? 'Planet' : 'Field'} icons in the cell</legend>
           <div className={styles.counters}>
             {available.map((f) => (
               <Counter
                 key={f.id}
                 id={`field-${f.id}`}
-                label={`${FIELD_ICON[f.id]} ${f.name.replace(' Field', '')} (${ICON_PLURAL[f.cellIcon]})`}
+                label={`${FIELD_ICON[f.id]} ${f.name.replace(/ (Field|Planet)$/, '')} (${ICON_PLURAL[f.cellIcon]})`}
                 value={fieldIcons[f.id] ?? 0}
                 max={4}
                 onChange={(n) => setFieldIcons({ ...fieldIcons, [f.id]: n })}
@@ -182,7 +187,7 @@ export function CellInput() {
       <section className={finder.results} aria-labelledby="cell-results-heading">
         <h2 id="cell-results-heading" className={finder.resultsHeading} aria-live="polite">
           {isBaby
-            ? `Still a Baby (no field has 4 icons yet): ${adultCount} adults possible`
+            ? `Still a Baby (no ${place} has 4 icons yet): ${adultCount} adults possible`
             : `${adultCount} adults still reachable`}
         </h2>
 

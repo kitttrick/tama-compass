@@ -7,7 +7,7 @@ import { accessibleFields, findReachable, youngForDiet, type Route } from '../en
 import { AdultRoute } from './AdultRoute.tsx'
 import { ChoiceGroup, type Choice } from './ChoiceGroup.tsx'
 import { RouteList } from './RouteList.tsx'
-import { groupBy } from './labels.ts'
+import { groupBy, shellPlaceWord } from './labels.ts'
 import styles from './PathFinder.module.css'
 
 const STAGES = ['baby', 'kid', 'young', 'adult'] as const
@@ -95,7 +95,7 @@ export function PathFinder() {
 
         {(stage === 'kid' || stage === 'young') && (
           <ChoiceGroup
-            legend="3. Which field is it being raised in?"
+            legend={shellPlaceWord(shellId) === 'planet' ? '3. Which planet is it on?' : '3. Which field is it being raised in?'}
             name="field"
             choices={fieldChoices}
             value={fieldId}

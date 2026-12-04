@@ -1,13 +1,19 @@
 // Turns engine output into the words shown on screen.
-import type { CareBand, Diet, Field, Young } from '../data/types.ts'
+import type { CareBand, Diet, Field, ShellId, Young } from '../data/types.ts'
 import { careBands } from '../data/careBands.ts'
-import { fields } from '../data/shells.ts'
+import { fields, shells } from '../data/shells.ts'
 import type { Route } from '../engine/reachability.ts'
 
 export function dietLabel(field: Field, diet: Diet): string {
   if (diet === 'default') return 'pellets or mixed food'
   return field.foodTypes.find((type) => type.id === diet)?.name ?? diet
 }
+
+/** 'planet' on Neon Planets, 'field' everywhere else. */
+export const placeWord = (field: Field): 'field' | 'planet' => field.place ?? 'field'
+
+/** The same word for a whole shell (all its places are one kind). */
+export const shellPlaceWord = (shellId: ShellId): 'field' | 'planet' => placeWord(fields[shells[shellId].startingField])
 
 export const bandLabel = (band: CareBand): string => careBands[band].label
 
@@ -38,7 +44,7 @@ export function careShort(band: CareBand): string {
 export function routeTags(route: Route): string[] {
   const tags: string[] = []
   if (route.lockedUntilLevel) tags.push(`🔒 needs planet Lv.${route.lockedUntilLevel}`)
-  if (route.needsFieldSwitch) tags.push('needs a field switch (resets food)')
+  if (route.needsFieldSwitch) tags.push(`needs a ${placeWord(fields[route.field])} switch (resets food)`)
   return tags
 }
 
