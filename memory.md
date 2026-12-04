@@ -57,3 +57,15 @@ Jade Forest, Orange Tropics and White Glacier shipped (main `ee35ba7`): Forest, 
 
 ## 2026-11-26 — Neon Planets parked
 Katy confirmed "space" means the Neon Planets version and chose to leave it until more is known. She's getting one at the end of December. The wiki has its character list, but its secret character was still unknown.
+
+## 2026-12-04 — Neon Planets live
+Katy bought the device and Neon Planets shipped: Cosmic, New Tamagotchi and Tamagotchi planets modelled as fields with `place: 'planet'`, wiki data, 28 new sprites (saved by Katy via Save Page As), secret Mimimimitchi. Unlock order: Lv.4 from the wiki, full order from Katy. Curl Young's 0-1 mistake adult: Katy chose the wiki's Furawatchi over her fan chart's Violetchi. 129 unique characters, 22 tests.
+
+## 2026-12-04 — Home screen icons
+The old lightning-bolt favicon was Vite's placeholder logo. Replaced with Kuromametchi (Katy's pick, over Mametchi) in front of a pixel bolt on a darker pink, via `scripts/make-icon.py`. Added `apple-touch-icon.png` for iPhones and a web app manifest with a maskable icon for Android (a friend is testing on Android).
+
+## 2026-12-04 — Purple retro restyle
+Katy switched the page from cream to light purple and added retro touches: Silkscreen for headings, tabs and choice buttons (12px so all seven shells fit one row), marquee, blinkies with chasing-light borders, a lights divider, sparkle trail, back-to-top buttons. Sprites went from 2x to 1x with four cards per row: 1.5x looked lumpy on Katy's external monitor (1 dot per pixel), so only whole-number scales are used.
+
+## 2026-12-04 — Feedback and public repo
+Feedback goes through a private Google Form (header image saved in `source-materials/`) and GitHub Issues. Katy dropped an automatic form-to-issue workflow as too much hassle. The repo was made public after confirming no work email or secrets are in anything pushed to GitHub.
