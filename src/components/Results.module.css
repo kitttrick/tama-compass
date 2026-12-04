@@ -8,6 +8,32 @@
   background: var(--tint);
 }
 
+/* Bottom-right of each field: a little pixel button back up the page. */
+.toTop {
+  display: block;
+  width: fit-content;
+  margin: calc(var(--u) * 3) 4px 4px auto; /* 4px: room for the pixel border */
+  padding: 0 var(--u);
+  background: var(--panel);
+  color: var(--tint-ink);
+  text-decoration: none;
+  box-shadow:
+    0 -4px 0 0 var(--tint-ink),
+    0 4px 0 0 var(--tint-ink),
+    -4px 0 0 0 var(--tint-ink),
+    4px 0 0 0 var(--tint-ink);
+}
+
+.toTop:hover {
+  background: var(--tint-ink);
+  color: var(--panel);
+}
+
+.toTop:focus-visible {
+  outline: 4px dashed var(--ink);
+  outline-offset: 8px;
+}
+
 .fieldHeader {
   display: flex;
   flex-wrap: wrap;

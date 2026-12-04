@@ -14,7 +14,7 @@ export default function App() {
   const [screen, setScreen] = useState<Screen>('path-finder')
 
   return (
-    <div className={styles.page}>
+    <div id="top" className={styles.page}>
       <header className={styles.header}>
         <TopBlinkies />
         <h1>✦ Tama Compass ✦</h1>

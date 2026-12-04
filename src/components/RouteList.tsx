@@ -27,6 +27,8 @@ export function RouteList({ routes }: { routes: Route[] }) {
                 <AdultCard key={adultId} routes={adultRoutes} />
               ))}
             </ul>
+            {/* A plain link to the page's #top anchor: no JavaScript needed. */}
+            <a className={styles.toTop} href="#top">^ back to top ^</a>
           </section>
         )
       })}
