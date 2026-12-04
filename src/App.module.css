@@ -84,10 +84,42 @@
   margin: 0;
 }
 
-.footer .links {
-  color: var(--ink);
-}
-
 .footer a {
   color: var(--sky-ink);
+}
+
+/* Always-visible feedback button, pinned bottom-right. Same notched pixel
+   border and "press in" as the other buttons. */
+.feedbackButton {
+  position: fixed;
+  right: calc(var(--u) * 3);
+  bottom: calc(var(--u) * 3);
+  z-index: 5;
+  padding: var(--u) calc(var(--u) * 2);
+  font-family: var(--font-display);
+  text-transform: uppercase;
+  text-decoration: none;
+  background: var(--sky-ink);
+  color: #fff;
+  box-shadow:
+    0 -4px 0 0 var(--ink),
+    0 4px 0 0 var(--ink),
+    -4px 0 0 0 var(--ink),
+    4px 0 0 0 var(--ink);
+  filter: drop-shadow(4px 4px 0 var(--hard-shadow));
+  transition: transform 120ms steps(4, end);
+}
+
+.feedbackButton:hover {
+  background: var(--land-ink);
+}
+
+.feedbackButton:active {
+  transform: translate(4px, 4px);
+  filter: none;
+}
+
+.feedbackButton:focus-visible {
+  outline: 4px dashed var(--ink);
+  outline-offset: 8px;
 }

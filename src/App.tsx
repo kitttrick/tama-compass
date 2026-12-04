@@ -11,12 +11,18 @@ const SCREENS = {
 } as const
 type Screen = keyof typeof SCREENS
 
+const FEEDBACK_FORM =
+  'https://docs.google.com/forms/d/e/1FAIpQLSeIq3GheL7fU0eR1EnGI4zjBwCvwORn8eV8Er-kZpDcbWxtmA/viewform'
+
 export default function App() {
   const [screen, setScreen] = useState<Screen>('path-finder')
 
   return (
     <div id="top" className={styles.page}>
       <SparkleTrail />
+      <a className={styles.feedbackButton} href={FEEDBACK_FORM}>
+        ✦ Feedback
+      </a>
       <Marquee />
       <header className={styles.header}>
         <TopBlinkies />
@@ -45,9 +51,9 @@ export default function App() {
 
       <footer className={styles.footer}>
         <BottomBlinkies />
-        <p className={styles.links}>
+        <p>
           Spotted a bug or got an idea?{' '}
-          <a href="https://docs.google.com/forms/d/e/1FAIpQLSeIq3GheL7fU0eR1EnGI4zjBwCvwORn8eV8Er-kZpDcbWxtmA/viewform">
+          <a href={FEEDBACK_FORM}>
             Send feedback
           </a>
           {' · '}
