@@ -8,6 +8,7 @@ import { AdultRoute } from './AdultRoute.tsx'
 import { ChoiceGroup, type Choice } from './ChoiceGroup.tsx'
 import { RouteList } from './RouteList.tsx'
 import { groupBy, shellPlaceWord } from './labels.ts'
+import { Divider } from './Retro.tsx'
 import styles from './PathFinder.module.css'
 
 const STAGES = ['baby', 'kid', 'young', 'adult'] as const
@@ -126,6 +127,8 @@ export function PathFinder() {
           </div>
         )}
       </form>
+
+      <Divider kind="rainbow" />
 
       <section className={styles.results} aria-labelledby="results-heading">
         <h2 id="results-heading" className={styles.resultsHeading} aria-live="polite">

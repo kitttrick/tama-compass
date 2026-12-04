@@ -1,0 +1,129 @@
+/* ---------- Dividers ---------- */
+.divider {
+  width: 100%;
+  max-width: 952px;
+  margin: 0 auto;
+  text-align: center;
+  white-space: nowrap;
+  overflow: hidden;
+}
+
+/* Blocky stripes in every shell colour. */
+.rainbow {
+  height: 8px;
+  background: linear-gradient(
+      90deg,
+      #ffb3c8 0 16.6%,
+      #ffd0a8 16.6% 33.3%,
+      #fff0a8 33.3% 50%,
+      #c8eed8 50% 66.6%,
+      #c4e6fb 66.6% 83.3%,
+      #d9c8fb 83.3%
+    )
+    0 0 / 96px 8px;
+}
+
+.sparkle {
+  color: var(--land-ink);
+  letter-spacing: var(--u);
+}
+
+/* Chunky lilac zig-zag: two rows of triangles. */
+.zigzag {
+  height: 12px;
+  background:
+    linear-gradient(135deg, #b9a5e3 25%, transparent 25%) -6px 0 / 12px 12px,
+    linear-gradient(225deg, #b9a5e3 25%, transparent 25%) -6px 0 / 12px 12px;
+}
+
+.ascii {
+  color: var(--sky-ink);
+}
+
+/* A pink and lilac light string chasing sideways, like the blinkie borders. */
+.lights {
+  height: 4px;
+  background: linear-gradient(90deg, #f9b4cd 0 4px, transparent 4px 8px, #b9a5e3 8px 12px, transparent 12px 16px)
+    0 0 / 16px 4px repeat-x;
+  animation: lights-chase 0.7s steps(2, end) infinite;
+}
+
+@keyframes lights-chase {
+  to {
+    background-position: 16px 0;
+  }
+}
+
+/* ---------- Marquee ---------- */
+.marquee {
+  overflow: hidden;
+  white-space: nowrap;
+  background: var(--ink);
+  color: #ffe066;
+  padding: 2px 0;
+}
+
+.marqueeTrack {
+  display: inline-block;
+  animation: marquee 30s linear infinite;
+}
+
+.marquee:hover .marqueeTrack {
+  animation-play-state: paused;
+}
+
+/* The track holds two copies, so sliding it by half loops seamlessly. */
+@keyframes marquee {
+  to {
+    transform: translateX(-50%);
+  }
+}
+
+/* ---------- Under construction ---------- */
+.construction {
+  margin: 0;
+  padding: var(--u) calc(var(--u) * 2);
+  text-align: center;
+  background: #ffe066;
+  color: var(--ink);
+  border: 8px solid transparent;
+  border-image: repeating-linear-gradient(45deg, var(--ink) 0 8px, #ffe066 8px 16px) 8;
+}
+
+/* ---------- Visit counter ---------- */
+.counter {
+  margin: var(--u) 0;
+}
+
+/* An old odometer: green digits in little black boxes. */
+.digits {
+  display: inline-flex;
+  gap: 2px;
+}
+
+.digits span {
+  padding: 0 4px;
+  background: #111;
+  color: #5ef25e;
+}
+
+.updated {
+  margin: 0;
+}
+
+/* ---------- Sparkle trail ---------- */
+/* Each sparkle drifts down and fades in 6 stepped frames, then is removed. */
+.trail {
+  position: fixed;
+  pointer-events: none;
+  z-index: 10;
+  translate: -50% -50%;
+  animation: trail-fall 600ms steps(6, end) forwards;
+}
+
+@keyframes trail-fall {
+  to {
+    transform: translateY(24px);
+    opacity: 0;
+  }
+}

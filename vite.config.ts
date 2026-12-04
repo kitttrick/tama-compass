@@ -8,6 +8,8 @@ import { defineConfig } from 'vite'
 // something `wrangler deploy` can ship. It reads wrangler.jsonc.
 export default defineConfig({
   plugins: [react(), cloudflare({ viteEnvironment: { name: 'worker' } })],
+  // For the footer's "Last updated" date: the moment this build was made.
+  define: { __BUILD_DATE__: JSON.stringify(new Date().toISOString()) },
   environments: {
     worker: { build: { sourcemap: true } },
   },

@@ -1,6 +1,7 @@
 import { useState } from 'react'
 import { BottomBlinkies, TopBlinkies } from './components/Blinkies.tsx'
 import { CellInput } from './components/CellInput.tsx'
+import { Divider, LastUpdated, Marquee, SparkleTrail, UnderConstruction, VisitCounter } from './components/Retro.tsx'
 import { PathFinder } from './components/PathFinder.tsx'
 import styles from './App.module.css'
 
@@ -15,6 +16,8 @@ export default function App() {
 
   return (
     <div id="top" className={styles.page}>
+      <SparkleTrail />
+      <Marquee />
       <header className={styles.header}>
         <TopBlinkies />
         <h1>✦ Tama Compass ✦</h1>
@@ -34,9 +37,17 @@ export default function App() {
         </nav>
       </header>
 
+      <Divider kind="lights" />
+
       <main>{screen === 'path-finder' ? <PathFinder /> : <CellInput />}</main>
 
+      <UnderConstruction />
+      <Divider kind="sparkle" />
+
       <footer className={styles.footer}>
+        <Divider kind="zigzag" />
+        <VisitCounter />
+        <LastUpdated />
         <BottomBlinkies />
         <p>Fan-made and non-commercial. Not affiliated with or endorsed by Bandai.</p>
         <p>
