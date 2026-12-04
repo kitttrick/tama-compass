@@ -11,7 +11,7 @@ import { RouteList } from './RouteList.tsx'
 import { groupBy, shellPlaceWord } from './labels.ts'
 import finder from './PathFinder.module.css'
 import results from './Results.module.css'
-import { UnderConstruction } from './Retro.tsx'
+import { Divider, UnderConstruction } from './Retro.tsx'
 import styles from './CellInput.module.css'
 
 const MAX_FOOD_ICONS = 4 // the cell keeps the newest 4; the oldest drops off
@@ -185,6 +185,8 @@ export function CellInput() {
           />
         )}
       </form>
+
+      <Divider />
 
       <section className={finder.results} aria-labelledby="cell-results-heading">
         <h2 id="cell-results-heading" className={finder.resultsHeading} aria-live="polite">

@@ -11,16 +11,29 @@ export function Divider() {
   return <div className={styles.divider} aria-hidden="true" />
 }
 
-const MARQUEE_TEXT =
-  '✦ welcome to tama compass ✦ now with neon planets! ✦ find your dream tama ✦ no care mistakes allowed ✦ '
+// Starts with words and ends with a star, so where the loop joins up there's
+// exactly one star between messages.
+const MARQUEE_MESSAGES = ['welcome to tama compass', 'now with neon planets!', 'find your dream tama', 'have you fed your tama today?']
+
+function MarqueeText() {
+  return (
+    <span>
+      {MARQUEE_MESSAGES.map((m) => (
+        <span key={m}>
+          {m} <span className={styles.star}>✦</span>{' '}
+        </span>
+      ))}
+    </span>
+  )
+}
 
 /** Scrolls right to left forever. Two copies, so the loop has no gap. Pauses on hover. */
 export function Marquee() {
   return (
     <div className={styles.marquee} aria-hidden="true">
       <div className={styles.marqueeTrack}>
-        <span>{MARQUEE_TEXT}</span>
-        <span>{MARQUEE_TEXT}</span>
+        <MarqueeText />
+        <MarqueeText />
       </div>
     </div>
   )

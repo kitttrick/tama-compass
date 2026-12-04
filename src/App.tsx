@@ -37,10 +37,11 @@ export default function App() {
         </nav>
       </header>
 
-      <Divider />
 
       <main>{screen === 'path-finder' ? <PathFinder /> : <CellInput />}</main>
 
+
+      <Divider />
 
       <footer className={styles.footer}>
         <LastUpdated />

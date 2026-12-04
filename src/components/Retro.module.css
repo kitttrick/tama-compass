@@ -20,9 +20,13 @@
 .marquee {
   overflow: hidden;
   white-space: nowrap;
-  background: var(--ink);
-  color: #ffe066;
+  background: var(--land-ink);
+  color: #fff;
   padding: 2px 0;
+}
+
+.star {
+  color: #d9c8fb;
 }
 
 .marqueeTrack {
