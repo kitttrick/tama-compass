@@ -123,3 +123,8 @@
   outline: 4px dashed var(--ink);
   outline-offset: 8px;
 }
+
+/* Small inline icon, sitting on the text's baseline like a letter would. */
+.icon {
+  vertical-align: -2px;
+}
