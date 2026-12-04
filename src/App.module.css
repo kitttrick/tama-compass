@@ -17,6 +17,14 @@
   text-shadow: 4px 4px 0 var(--secret);
 }
 
+/* At 48px the title is too wide for a phone, so the last star wrapped onto
+   its own line. 32px is exactly 2x the font's 16px grid, so it stays crisp. */
+@media (max-width: 480px) {
+  .header h1 {
+    font-size: 32px;
+  }
+}
+
 .header p {
   margin: var(--u) 0 0;
   color: var(--ink-soft);

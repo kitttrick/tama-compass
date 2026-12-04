@@ -16,10 +16,10 @@
   /* Palette: first draft, taken from the three v1 shell colours. */
   --ink: #3b2a4d;
   --ink-soft: #75608a;
-  --paper: #fff4e6;
-  --paper-dot: #f6e2cc;
+  --paper: #f1eafd; /* light purple, Katy's pick 2026-12-04 (was cream #fff4e6) */
+  --paper-dot: #e0d3f7;
   --panel: #fffdf8;
-  --hard-shadow: #e6cdb0;
+  --hard-shadow: #cdbdea;
 
   --water: #c4e6fb;
   --water-ink: #2f6f9f;
