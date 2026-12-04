@@ -12,9 +12,11 @@ interface Blinkie {
   ink: string // frame 1 text
   bg2: string // frame 2 background
   ink2: string // frame 2 text
+  lights?: true // a border of Christmas lights chasing round the edge
 }
 
 const BLINKIES: Blinkie[] = [
+  { text: '✦ MERRY TAMAS ✦', bg: 'var(--ink)', ink: '#fff', bg2: 'var(--ink)', ink2: '#ffe066', lights: true },
   { text: '✦ TAMA COMPASS ✦', bg: 'var(--land-ink)', ink: '#fff', bg2: 'var(--land-ink)', ink2: 'var(--secret)' },
   { text: 'I <3 KUROMAMETCHI', bg: 'var(--ink)', ink: '#f9b4cd', bg2: 'var(--ink)', ink2: 'var(--sky)' },
   { text: 'NEON PLANETS NOW!', bg: 'var(--cosmic-ink)', ink: 'var(--tamagotchi)', bg2: 'var(--tamagotchi)', ink2: 'var(--cosmic-ink)' },
@@ -27,15 +29,16 @@ export function Blinkies() {
   return (
     <ul className={styles.wall} aria-hidden="true">
       {BLINKIES.map((b, i) => (
-        <li
-          key={b.text}
-          className={styles.blinkie}
-          style={{
-            '--blink-bg': b.bg, '--blink-ink': b.ink, '--blink-bg2': b.bg2, '--blink-ink2': b.ink2,
-            animationDelay: `${-i * 0.37}s`, // out of step, so they don't all blink together
-          } as CSSProperties}
-        >
-          {b.text}
+        <li key={b.text} className={b.lights ? styles.lights : styles.frame}>
+          <span
+            className={styles.fill}
+            style={{
+              '--blink-bg': b.bg, '--blink-ink': b.ink, '--blink-bg2': b.bg2, '--blink-ink2': b.ink2,
+              animationDelay: `${-i * 0.37}s`, // out of step, so they don't all blink together
+            } as CSSProperties}
+          >
+            {b.text}
+          </span>
         </li>
       ))}
     </ul>
