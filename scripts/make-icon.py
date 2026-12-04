@@ -1,8 +1,14 @@
 """Builds the home screen icon: Kuromametchi in front of a pixel lightning bolt.
 
-Writes public/apple-touch-icon.png (180x180, what iOS uses for "Add to Home
-Screen") and public/favicon.png (32x32, the browser tab). Standard library
-only. macOS's sips turns the WebP sprite into a PNG first:
+Writes, into public/:
+- apple-touch-icon.png (180x180): iOS "Add to Home Screen"
+- favicon.png (32x32): the browser tab
+- icon-192.png, icon-512.png: Android, listed as "any" in manifest.webmanifest
+- icon-maskable-512.png: Android's "maskable" icon, with the art shrunk into
+  the safe zone (a central circle 80% of the width), since
+  Android crops icons into circles and other shapes
+
+Standard library only. macOS's sips turns the WebP sprite into a PNG first:
 
     sips -s format png public/tamas/kuromametchi.webp --out /tmp/kuromametchi.png
     python3 scripts/make-icon.py /tmp/kuromametchi.png
@@ -16,10 +22,10 @@ import sys
 import zlib
 
 GRID = 90
-BG = (0xFF, 0xD0, 0xE0)  # --land: pastel pink
+BG = (0xF9, 0xB4, 0xCD)  # a deeper pink than --land
 BOLT = (0xFF, 0xD8, 0x4A)
 OUTLINE = (0x3B, 0x2A, 0x4D)  # --ink
-SHADOW = (0xF2, 0xA9, 0xC4)  # a darker pink for the hard shadow
+SHADOW = (0xE8, 0x8D, 0xB0)  # a darker pink for the hard shadow
 
 # Lightning bolt corners on the 90x90 grid, clockwise.
 BOLT_SHAPE = [(50, 8), (76, 8), (62, 34), (78, 34), (40, 84), (50, 48), (34, 48)]
@@ -95,9 +101,40 @@ def main(sprite_path):
             if a >= 128:
                 grid[top + y][left + x] = (r, g, b)
 
-    write_png('public/apple-touch-icon.png', [[grid[y // 2][x // 2] for x in range(180)] for y in range(180)])
+    write_png('public/apple-touch-icon.png', scaled(grid, 180, 2))
     step = GRID / 32
     write_png('public/favicon.png', [[grid[int(y * step)][int(x * step)] for x in range(32)] for y in range(32)])
+    write_png('public/icon-192.png', scaled(grid, 192, 2))
+    write_png('public/icon-512.png', scaled(grid, 512, 5))
+    # Maskable: centre the smallest circle that fits round the art (not its
+    # bounding box, which looks off-centre once cropped to a circle), then use
+    # the biggest whole-number scale that keeps the art inside the safe circle
+    # (radius 40%). The circle's centre is found by a fine grid search.
+    corners = {(px, py) for x in range(GRID) for y in range(GRID) if grid[y][x] != BG
+               for px in (x, x + 1) for py in (y, y + 1)}
+    def reach_from(cx, cy):
+        return max(((px - cx) ** 2 + (py - cy) ** 2) ** 0.5 for px, py in corners)
+    reach, cx, cy = min((reach_from(cx / 4, cy / 4), cx / 4, cy / 4)
+                        for cx in range(120, 241) for cy in range(120, 241))
+    # Only 512: at 192 the biggest crisp scale is 1x, which leaves the art tiny,
+    # and Android scales the 512 one down neatly by itself.
+    for size in (512,):
+        scale = int(size * 0.4 / reach)
+        left, top = round(size / 2 - cx * scale), round(size / 2 - cy * scale)
+        def at(x, y):
+            gx, gy = (x - left) // scale, (y - top) // scale
+            return grid[gy][gx] if x >= left and y >= top and 0 <= gx < GRID and 0 <= gy < GRID else BG
+        write_png(f'public/icon-maskable-{size}.png', [[at(x, y) for x in range(size)] for y in range(size)])
+        print(f'maskable {size}: scale {scale}, art reaches {reach * scale:.0f}px of {size * 0.4:.0f}px allowed')
+
+
+def scaled(grid, size, scale):
+    """The grid with every pixel repeated scale times, centred on a size x size background."""
+    pad = (size - GRID * scale) // 2
+    def at(x, y):
+        gx, gy = (x - pad) // scale, (y - pad) // scale
+        return grid[gy][gx] if 0 <= gx < GRID and 0 <= gy < GRID and x >= pad and y >= pad else BG
+    return [[at(x, y) for x in range(size)] for y in range(size)]
 
 
 if __name__ == '__main__':
