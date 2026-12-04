@@ -1,0 +1,38 @@
+.wall {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: var(--u);
+  list-style: none;
+  margin: 0 0 calc(var(--u) * 2);
+  padding: 0;
+}
+
+/* The classic blinkie size: 150x20 with a 1px border. Faint scanlines on top
+   give it that old GIF look. */
+.blinkie {
+  box-sizing: border-box;
+  width: 150px;
+  height: 20px;
+  border: 1px solid var(--ink);
+  font-size: 16px;
+  line-height: 18px;
+  text-align: center;
+  white-space: nowrap;
+  overflow: hidden;
+  background:
+    repeating-linear-gradient(to bottom, transparent 0 2px, rgb(255 255 255 / 0.15) 2px 3px),
+    var(--blink-bg);
+  color: var(--blink-ink);
+  animation: blink 1.2s steps(1, end) infinite;
+}
+
+/* Two frames: jump (no fade) to the second colours halfway through. */
+@keyframes blink {
+  50% {
+    background:
+      repeating-linear-gradient(to bottom, transparent 0 2px, rgb(255 255 255 / 0.15) 2px 3px),
+      var(--blink-bg2);
+    color: var(--blink-ink2);
+  }
+}

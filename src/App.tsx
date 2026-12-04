@@ -1,4 +1,5 @@
 import { useState } from 'react'
+import { Blinkies } from './components/Blinkies.tsx'
 import { CellInput } from './components/CellInput.tsx'
 import { PathFinder } from './components/PathFinder.tsx'
 import styles from './App.module.css'
@@ -35,6 +36,7 @@ export default function App() {
       <main>{screen === 'path-finder' ? <PathFinder /> : <CellInput />}</main>
 
       <footer className={styles.footer}>
+        <Blinkies />
         <p>Fan-made and non-commercial. Not affiliated with or endorsed by Bandai.</p>
         <p>
           Tamagotchi and all characters are © Bandai. Evolution data and sprites from the{' '}
