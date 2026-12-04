@@ -8,47 +8,29 @@ import styles from './Blinkies.module.css'
 
 interface Blinkie {
   text: string
-  bg: string // fill, frame 1
+  bg: string // fill, frame 1 (also the colour between the border lights)
   ink: string // text, frame 1
   bg2: string // fill, frame 2
   ink2: string // text, frame 2
   bulb: string // border light colour (ignored for the Christmas one)
-  gap: string // border colour between the lights, picked to complement the fill
-  xmas?: true // multicoloured Christmas bulbs instead of one colour
+  xmas?: true // red and green Christmas bulbs instead of one colour
   wide?: true // sized to its text instead of the classic 150px
 }
 
+const LILAC = '#d9c8fb'
+
 const TOP_BLINKIES: Blinkie[] = [
-  {
-    text: '✦ MERRY TAMAS ✦', bg: 'var(--ink)', ink: '#fff', bg2: 'var(--ink)', ink2: '#ffe066',
-    bulb: '', gap: '#2b6f4c', xmas: true,
-  },
-  {
-    text: '✦ TAMA COMPASS ✦', bg: 'var(--land-ink)', ink: '#fff', bg2: 'var(--land-ink)', ink2: 'var(--secret)',
-    bulb: '#a8f0c8', gap: '#2b6f4c',
-  },
-  {
-    text: 'I <3 KUROMAMETCHI', bg: 'var(--ink)', ink: '#f9b4cd', bg2: 'var(--ink)', ink2: 'var(--sky)',
-    bulb: '#f9b4cd', gap: '#b2456f',
-  },
-  {
-    text: 'NEON PLANETS NOW!', bg: 'var(--cosmic-ink)', ink: 'var(--tamagotchi)', bg2: 'var(--tamagotchi)', ink2: 'var(--cosmic-ink)',
-    bulb: '#d4ef5a', gap: '#5f6a12',
-  },
-  {
-    text: 'NO CARE MISTAKES', bg: 'var(--water)', ink: 'var(--water-ink)', bg2: 'var(--water-ink)', ink2: 'var(--water)',
-    bulb: '#ffb26b', gap: '#a04d12',
-  },
-  {
-    text: 'FEED ME SNACKS!', bg: 'var(--forest)', ink: 'var(--forest-ink)', bg2: 'var(--forest)', ink2: 'var(--land-ink)',
-    bulb: '#ffb3c8', gap: '#b2456f',
-  },
+  { text: '✦ MERRY TAMAS ✦', bg: 'var(--ink)', ink: '#fff', bg2: 'var(--ink)', ink2: '#ffe066', bulb: '', xmas: true },
+  { text: '✦ TAMA COMPASS ✦', bg: 'var(--land-ink)', ink: LILAC, bg2: 'var(--land-ink)', ink2: '#fff', bulb: LILAC },
+  { text: 'I <3 KUROMAMETCHI', bg: 'var(--ink)', ink: '#f9b4cd', bg2: 'var(--ink)', ink2: 'var(--sky)', bulb: '#f9b4cd' },
+  // Tamagotchi first came out in 1996. Very 90s colours: purple, teal, hot pink.
+  { text: 'TAMAS SINCE 1996', bg: '#3a2a6e', ink: '#5ef2e0', bg2: '#3a2a6e', ink2: '#ff7ad9', bulb: '#5ef2e0' },
 ]
 
 const BOTTOM_BLINKIES: Blinkie[] = [
   {
     text: 'FAN-MADE WITH <3', bg: 'var(--secret)', ink: 'var(--secret-ink)', bg2: '#fff', ink2: 'var(--land-ink)',
-    bulb: '#c8b4f5', gap: '#6a4bb0', wide: true,
+    bulb: '#c8b4f5', wide: true,
   },
 ]
 
@@ -62,7 +44,7 @@ function Blinkies({ items }: { items: Blinkie[] }) {
         <li
           key={b.text}
           className={[styles.lights, b.xmas && styles.xmas, b.wide && styles.wide].filter(Boolean).join(' ')}
-          style={{ '--bulb': b.bulb, '--gap': b.gap } as CSSProperties}
+          style={{ '--bulb': b.bulb, '--gap': b.bg } as CSSProperties}
         >
           <span
             className={styles.fill}
