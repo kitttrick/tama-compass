@@ -14,7 +14,12 @@
   font-size: 48px;
   line-height: 1.2;
   color: var(--land-ink);
-  text-shadow: 4px 4px 0 var(--secret);
+  /* A white pixel outline (one hard shadow per direction, 2px out) plus a
+     lilac drop shadow: a sticker look that lifts it off the dotted page. */
+  text-shadow:
+    -2px 0 0 #fff, 2px 0 0 #fff, 0 -2px 0 #fff, 0 2px 0 #fff,
+    -2px -2px 0 #fff, 2px -2px 0 #fff, -2px 2px 0 #fff, 2px 2px 0 #fff,
+    5px 5px 0 #b9a5e3;
 }
 
 /* At 48px the title is too wide for a phone, so the last star wrapped onto
