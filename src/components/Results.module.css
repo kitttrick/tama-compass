@@ -36,7 +36,8 @@
   margin: 0;
   padding: 4px;
   display: grid;
-  grid-template-columns: repeat(auto-fill, minmax(160px, 1fr));
+  /* At most 4 per row (one Young's four adults), fewer on narrow screens. */
+  grid-template-columns: repeat(auto-fill, minmax(max(160px, (100% - 3 * var(--u) * 3) / 4), 1fr));
   gap: calc(var(--u) * 3);
 }
 
@@ -61,20 +62,19 @@
   background: var(--secret);
 }
 
-/* Sprites are 44-64px, shown at 1.5x (Katy's pick, 2026-12-04, down from 2x).
-   On 2x "Retina" screens each source pixel is exactly 3 screen dots, so it
-   stays crisp; "pixelated" stops the browser smoothing them. Whole-number or
-   half-number scales only: anything else makes pixels uneven widths. */
+/* Sprites are 44-64px, shown at their real size (1x, Katy's pick 2026-12-04,
+   down from 2x). Whole-number scales only: 1.5x looked lumpy on a normal
+   1-dot-per-pixel monitor. "pixelated" stops the browser smoothing them. */
 .sprite {
   display: grid;
   place-items: center;
-  width: 104px;
-  height: 104px;
+  width: 72px;
+  height: 72px;
   background: var(--tint);
 }
 
 .sprite img {
-  transform: scale(1.5);
+  transform: none;
   image-rendering: pixelated;
 }
 
