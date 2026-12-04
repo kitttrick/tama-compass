@@ -67,9 +67,17 @@
   filter: none;
 }
 
+/* Four groups, evenly spaced: blinkie, feedback, legal, last updated. */
 .footer {
+  display: grid;
+  justify-items: center;
+  gap: calc(var(--u) * 3);
   text-align: center;
   color: var(--ink-soft);
+}
+
+.footer > ul {
+  margin: 0; /* the grid gap does the spacing */
 }
 
 .footer p {
@@ -77,7 +85,7 @@
 }
 
 .footer .links {
-  margin-bottom: var(--u);
+  color: var(--ink);
 }
 
 .footer a {

@@ -44,7 +44,6 @@ export default function App() {
       <Divider />
 
       <footer className={styles.footer}>
-        <LastUpdated />
         <BottomBlinkies />
         <p className={styles.links}>
           Spotted a bug or got an idea?{' '}
@@ -54,11 +53,14 @@ export default function App() {
           {' · '}
           <a href="https://github.com/kitttrick/tama-compass">View on GitHub</a>
         </p>
-        <p>Fan-made and non-commercial. Not affiliated with or endorsed by Bandai.</p>
-        <p>
-          Tamagotchi and all characters are © Bandai. Evolution data and sprites from the{' '}
-          <a href="https://tamagotchi.fandom.com/wiki/Tamagotchi_Paradise">Tamagotchi Wiki</a>.
-        </p>
+        <div className={styles.legal}>
+          <p>Fan-made and non-commercial. Not affiliated with or endorsed by Bandai.</p>
+          <p>
+            Tamagotchi and all characters are © Bandai. Evolution data and sprites from the{' '}
+            <a href="https://tamagotchi.fandom.com/wiki/Tamagotchi_Paradise">Tamagotchi Wiki</a>.
+          </p>
+        </div>
+        <LastUpdated />
       </footer>
     </div>
   )
