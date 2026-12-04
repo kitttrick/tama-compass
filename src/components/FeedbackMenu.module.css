@@ -1,0 +1,85 @@
+/* Pinned bottom-right; the menu stacks above the main button. */
+.dial {
+  position: fixed;
+  right: calc(var(--u) * 3);
+  bottom: calc(var(--u) * 3);
+  z-index: 5;
+  display: grid;
+  justify-items: end;
+}
+
+/* Hidden until hovered, focused (keyboard) or tapped open. Padding, not
+   margin, below it, so the mouse can travel up from the button without
+   crossing a gap and closing it. */
+.menu {
+  display: none;
+  gap: calc(var(--u) * 2);
+  justify-items: end;
+  list-style: none;
+  margin: 0;
+  padding: 0 0 calc(var(--u) * 2);
+}
+
+.dial:hover .menu,
+.dial:focus-within .menu,
+.dial[data-open] .menu {
+  display: grid;
+  animation: pop-up 160ms steps(4, end);
+}
+
+@keyframes pop-up {
+  from {
+    transform: translateY(16px);
+    opacity: 0;
+  }
+}
+
+/* Shared pixel-button look: notched border, hard shadow, press-in. */
+.main,
+.item {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--u);
+  padding: var(--u) calc(var(--u) * 2);
+  font: inherit;
+  font-family: var(--font-display);
+  text-transform: uppercase;
+  text-decoration: none;
+  border: 0;
+  cursor: pointer;
+  box-shadow:
+    0 -4px 0 0 var(--ink),
+    0 4px 0 0 var(--ink),
+    -4px 0 0 0 var(--ink),
+    4px 0 0 0 var(--ink);
+  filter: drop-shadow(4px 4px 0 var(--hard-shadow));
+  transition: transform 120ms steps(4, end);
+}
+
+.main {
+  background: var(--sky-ink);
+  color: #fff;
+}
+
+.item {
+  background: var(--panel);
+  color: var(--sky-ink);
+}
+
+.main:hover,
+.item:hover {
+  background: var(--land-ink);
+  color: #fff;
+}
+
+.main:active,
+.item:active {
+  transform: translate(4px, 4px);
+  filter: none;
+}
+
+.main:focus-visible,
+.item:focus-visible {
+  outline: 4px dashed var(--ink);
+  outline-offset: 8px;
+}
