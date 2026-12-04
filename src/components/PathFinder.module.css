@@ -24,10 +24,12 @@
   margin-bottom: var(--u);
 }
 
+/* Buttons stretch to fill the row, so it lines up with the slider below.
+   16px gaps leave room for the 4px "pressed" shift of a selected button. */
 .choices {
   display: flex;
   flex-wrap: wrap;
-  gap: calc(var(--u) * 1.5);
+  gap: calc(var(--u) * 2);
   padding: 4px; /* room for the pixel border */
 }
 
@@ -35,6 +37,8 @@
    is invisible; the span next to it is what you see. */
 .choice {
   position: relative;
+  display: flex;
+  flex: 1 1 auto;
 }
 
 .choice input {
@@ -46,7 +50,9 @@
 }
 
 .choice span {
-  display: inline-flex;
+  display: flex;
+  flex: 1;
+  justify-content: center;
   align-items: baseline;
   gap: var(--u);
   padding: var(--u) calc(var(--u) * 1.5);
