@@ -1,5 +1,5 @@
 import { useState } from 'react'
-import { Blinkies } from './components/Blinkies.tsx'
+import { BottomBlinkies, TopBlinkies } from './components/Blinkies.tsx'
 import { CellInput } from './components/CellInput.tsx'
 import { PathFinder } from './components/PathFinder.tsx'
 import styles from './App.module.css'
@@ -16,7 +16,7 @@ export default function App() {
   return (
     <div className={styles.page}>
       <header className={styles.header}>
-        <Blinkies />
+        <TopBlinkies />
         <h1>✦ Tama Compass ✦</h1>
         <p>A Tamagotchi Paradise companion. {SCREENS[screen].intro}</p>
         <nav className={styles.tabs} aria-label="Screens">
@@ -37,6 +37,7 @@ export default function App() {
       <main>{screen === 'path-finder' ? <PathFinder /> : <CellInput />}</main>
 
       <footer className={styles.footer}>
+        <BottomBlinkies />
         <p>Fan-made and non-commercial. Not affiliated with or endorsed by Bandai.</p>
         <p>
           Tamagotchi and all characters are © Bandai. Evolution data and sprites from the{' '}
