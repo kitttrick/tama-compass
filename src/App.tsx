@@ -1,5 +1,5 @@
 import { useState } from 'react'
-import { BottomBlinkies, TopBlinkies } from './components/Blinkies.tsx'
+import { BottomBlinkies, TitleBlinkies, TopBlinkies } from './components/Blinkies.tsx'
 import { CellInput } from './components/CellInput.tsx'
 import { PathFinder } from './components/PathFinder.tsx'
 import styles from './App.module.css'
@@ -18,6 +18,7 @@ export default function App() {
       <header className={styles.header}>
         <TopBlinkies />
         <h1>✦ Tama Compass ✦</h1>
+        <TitleBlinkies />
         <p>A Tamagotchi Paradise companion. {SCREENS[screen].intro}</p>
         <nav className={styles.tabs} aria-label="Screens">
           {(Object.keys(SCREENS) as Screen[]).map((id) => (

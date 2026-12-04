@@ -27,7 +27,7 @@
 .choices {
   display: flex;
   flex-wrap: wrap;
-  gap: calc(var(--u) * 2);
+  gap: calc(var(--u) * 1.5);
   padding: 4px; /* room for the pixel border */
 }
 
@@ -49,7 +49,7 @@
   display: inline-flex;
   align-items: baseline;
   gap: var(--u);
-  padding: var(--u) calc(var(--u) * 2);
+  padding: var(--u) calc(var(--u) * 1.5);
   background: var(--tint, var(--panel));
   box-shadow:
     0 -4px 0 0 var(--ink),

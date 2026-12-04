@@ -20,11 +20,15 @@ interface Blinkie {
 const LILAC = '#d9c8fb'
 
 const TOP_BLINKIES: Blinkie[] = [
-  { text: '✦ MERRY TAMAS ✦', bg: 'var(--ink)', ink: '#fff', bg2: 'var(--ink)', ink2: '#ffe066', bulb: '', xmas: true },
-  { text: '✦ TAMA COMPASS ✦', bg: 'var(--land-ink)', ink: LILAC, bg2: 'var(--land-ink)', ink2: '#fff', bulb: LILAC },
+  { text: '✦ MERRY XMAS ✦', bg: 'var(--ink)', ink: '#fff', bg2: 'var(--ink)', ink2: '#ffe066', bulb: '', xmas: true },
   { text: 'I <3 KUROMAMETCHI', bg: 'var(--ink)', ink: '#f9b4cd', bg2: 'var(--ink)', ink2: 'var(--sky)', bulb: '#f9b4cd' },
   // Tamagotchi first came out in 1996. Very 90s colours: purple, teal, hot pink.
   { text: 'TAMAS SINCE 1996', bg: '#3a2a6e', ink: '#5ef2e0', bg2: '#3a2a6e', ink2: '#ff7ad9', bulb: '#5ef2e0' },
+]
+
+// Sits just under the page title.
+const TITLE_BLINKIES: Blinkie[] = [
+  { text: '✦ TAMA COMPASS ✦', bg: 'var(--land-ink)', ink: LILAC, bg2: 'var(--land-ink)', ink2: '#fff', bulb: LILAC },
 ]
 
 const BOTTOM_BLINKIES: Blinkie[] = [
@@ -35,6 +39,7 @@ const BOTTOM_BLINKIES: Blinkie[] = [
 ]
 
 export const TopBlinkies = () => <Blinkies items={TOP_BLINKIES} />
+export const TitleBlinkies = () => <Blinkies items={TITLE_BLINKIES} />
 export const BottomBlinkies = () => <Blinkies items={BOTTOM_BLINKIES} />
 
 function Blinkies({ items }: { items: Blinkie[] }) {
