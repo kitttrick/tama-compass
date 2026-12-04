@@ -20,13 +20,13 @@
 .marquee {
   overflow: hidden;
   white-space: nowrap;
-  background: var(--land-ink);
+  background: var(--sky-ink); /* deep purple, Katy's pick 2026-12-04 */
   color: #fff;
   padding: 2px 0;
 }
 
 .star {
-  color: #d9c8fb;
+  color: #f9b4cd;
 }
 
 .marqueeTrack {
