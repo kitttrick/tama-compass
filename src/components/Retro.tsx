@@ -1,5 +1,5 @@
-// Old-web decorations: dividers, a marquee, a sparkle trail, a visit counter,
-// an under-construction banner and a last-updated stamp. All decorative bits
+// Old-web decorations: dividers, a marquee, a sparkle trail, an
+// under-construction banner and a last-updated stamp. All decorative bits
 // are hidden from screen readers, and anything that moves stops when
 // "Reduce motion" is on (the global rule in index.css, plus the trail's own
 // check below).
@@ -39,39 +39,8 @@ export function Marquee() {
 export function UnderConstruction() {
   return (
     <p className={styles.construction}>
-      <span aria-hidden="true">🚧 </span>UNDER CONSTRUCTION: the Tama Cell preview is coming soon
-      <span aria-hidden="true"> 🚧</span>
-    </p>
-  )
-}
-
-const VISITS_KEY = 'tama-compass-visits'
-
-// Counted once, when this file first loads (once per page load). This app has
-// no server rendering, so reading localStorage here is safe.
-function countVisit(): number | null {
-  try {
-    const visits = (Number(localStorage.getItem(VISITS_KEY)) || 0) + 1
-    localStorage.setItem(VISITS_KEY, String(visits))
-    return visits
-  } catch {
-    return null // private browsing or storage turned off: just don't show a count
-  }
-}
-const visits = countVisit()
-
-/** Counts this browser's own visits, kept in localStorage. Needs no server. */
-export function VisitCounter() {
-  if (visits === null) return null
-  return (
-    <p className={styles.counter}>
-      You have visited{' '}
-      <span className={styles.digits}>
-        {String(visits).padStart(6, '0').split('').map((digit, i) => (
-          <span key={i}>{digit}</span>
-        ))}
-      </span>{' '}
-      {visits === 1 ? 'time' : 'times'}
+      UNDER CONSTRUCTION: cell input is new and untested, so double-check its results against your
+      device
     </p>
   )
 }

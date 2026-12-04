@@ -1,7 +1,7 @@
 import { useState } from 'react'
 import { BottomBlinkies, TopBlinkies } from './components/Blinkies.tsx'
 import { CellInput } from './components/CellInput.tsx'
-import { Divider, LastUpdated, Marquee, SparkleTrail, UnderConstruction, VisitCounter } from './components/Retro.tsx'
+import { Divider, LastUpdated, Marquee, SparkleTrail } from './components/Retro.tsx'
 import { PathFinder } from './components/PathFinder.tsx'
 import styles from './App.module.css'
 
@@ -37,16 +37,17 @@ export default function App() {
         </nav>
       </header>
 
+      {/* Katy's three favourite dividers, stacked to compare (2026-12-04). */}
+      <Divider kind="ascii" />
+      <Divider kind="rainbow" />
       <Divider kind="lights" />
 
       <main>{screen === 'path-finder' ? <PathFinder /> : <CellInput />}</main>
 
-      <UnderConstruction />
       <Divider kind="sparkle" />
 
       <footer className={styles.footer}>
         <Divider kind="zigzag" />
-        <VisitCounter />
         <LastUpdated />
         <BottomBlinkies />
         <p>Fan-made and non-commercial. Not affiliated with or endorsed by Bandai.</p>

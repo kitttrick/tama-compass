@@ -90,23 +90,6 @@
   border-image: repeating-linear-gradient(45deg, var(--ink) 0 8px, #ffe066 8px 16px) 8;
 }
 
-/* ---------- Visit counter ---------- */
-.counter {
-  margin: var(--u) 0;
-}
-
-/* An old odometer: green digits in little black boxes. */
-.digits {
-  display: inline-flex;
-  gap: 2px;
-}
-
-.digits span {
-  padding: 0 4px;
-  background: #111;
-  color: #5ef25e;
-}
-
 .updated {
   margin: 0;
 }

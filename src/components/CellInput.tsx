@@ -11,7 +11,7 @@ import { RouteList } from './RouteList.tsx'
 import { groupBy, shellPlaceWord } from './labels.ts'
 import finder from './PathFinder.module.css'
 import results from './Results.module.css'
-import { Divider } from './Retro.tsx'
+import { UnderConstruction } from './Retro.tsx'
 import styles from './CellInput.module.css'
 
 const MAX_FOOD_ICONS = 4 // the cell keeps the newest 4; the oldest drops off
@@ -114,6 +114,7 @@ export function CellInput() {
 
   return (
     <div className={finder.finder}>
+      <UnderConstruction />
       <form className={`${finder.controls} pixel`} onSubmit={(e) => e.preventDefault()}>
         <ChoiceGroup legend="1. Which shell?" name="cell-shell" choices={shellChoices} value={shellId} onChange={chooseShell} />
         <ChoiceGroup
@@ -184,8 +185,6 @@ export function CellInput() {
           />
         )}
       </form>
-
-      <Divider kind="rainbow" />
 
       <section className={finder.results} aria-labelledby="cell-results-heading">
         <h2 id="cell-results-heading" className={finder.resultsHeading} aria-live="polite">
