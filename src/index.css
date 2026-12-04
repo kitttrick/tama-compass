@@ -4,6 +4,17 @@
 /* Tama Pixel: UnifontEX trimmed to the ~115 characters the app shows
    (10 KB instead of 2 MB). Rebuild with scripts/subset-font.py. OFL licence
    in src/assets/fonts/OFL.txt. */
+/* Silkscreen for headings and buttons (Katy's pick, 2026-12-04). Google Fonts'
+   basic Latin subset, self-hosted. OFL licence: assets/fonts/OFL-silkscreen.txt.
+   It's all capitals and drawn on an 8px grid, so it's crisp at 16, 24, 32, 48. */
+@font-face {
+  font-family: 'Silkscreen';
+  font-style: normal;
+  font-weight: 400;
+  font-display: swap;
+  src: url('./assets/fonts/silkscreen.woff2') format('woff2');
+}
+
 @font-face {
   font-family: 'Tama Pixel';
   font-style: normal;
@@ -48,6 +59,8 @@
   /* 8px grid: every gap and padding is a multiple of this. */
   --u: 8px;
   --font: 'Tama Pixel', ui-monospace, monospace;
+  /* Falls back to Tama Pixel for characters Silkscreen lacks, like the ✦ stars. */
+  --font-display: 'Silkscreen', var(--font);
 
   /* Tama Pixel (UnifontEX) is drawn on a 16px grid, so it stays crisp at 16 and 32. */
   font: 16px/1.5 var(--font);
@@ -71,6 +84,7 @@ body {
 h1,
 h2,
 h3 {
+  font-family: var(--font-display);
   font-weight: 400;
   margin: 0;
 }

@@ -50,6 +50,9 @@
 }
 
 .choice span {
+  /* Silkscreen at 12px: the biggest size where all seven shells fit on one row. */
+  font-family: var(--font-display);
+  font-size: 12px;
   display: flex;
   flex: 1;
   justify-content: center;

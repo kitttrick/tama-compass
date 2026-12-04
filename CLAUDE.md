@@ -72,6 +72,7 @@ Project set up 2026-11-23. Scaffolded the same day with create-vite (react-ts te
 
 **Styling (decided 2026-11-23):** plain CSS, no UI kit, replicating the recipe of Pixel UI (`@joacod/pixel-ui`, Katy's favourite reference) in a pastel Tamagotchi palette. The ingredients, taken from Pixel UI's published `theme.css`:
 - Unifontex pixel font, served as the trimmed "Tama Pixel" copy (see the font note under open questions)
+- **Silkscreen** (added 2026-12-04, Katy's pick) for headings, the screen tabs and the choice buttons; Tama Pixel for all other text. Silkscreen is all capitals, so keep it off body text for readability. Self-hosted from `src/assets/fonts/silkscreen.woff2` (Google Fonts' basic Latin subset, OFL). Choice buttons use it at 12px, the biggest size where all seven shells fit on one row.
 - colour palette as CSS custom properties (pastel Tama colours instead of Pixel UI's NES primaries)
 - notched pixel corners on buttons and text boxes, which are a must-have. Draw them with four zero-blur `box-shadow`s offset 2px up/down/left/right using `currentColor`, so they recolour automatically. Avoid NES.css's SVG `border-image`, which bakes the colour in.
 - hard-edged offset shadows with no blur (e.g. `4px 4px 0 0`)
